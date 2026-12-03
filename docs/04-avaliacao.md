@@ -4,7 +4,7 @@
 
 Campos propostos: action (answer, clarify, alternatives, insufficient), interpretation_ids, assumptions, sql ou metric_request, clarification_question, explanation. Validar esquema e invariantes por ação. Não armazenar raciocínio privado do modelo; guardar somente saída observável, justificativa curta fornecida, consulta e resultado. Uma resposta com ação answer precisa de plano autorizado e interpretação; clarify exige pergunta específica; alternatives exige alternativas identificáveis; insufficient exige motivo verificável. Não executar SQL contido em texto livre.
 
-Na implementação offline v0.2, `metric_requests` é uma lista de planos com `metric_id`, `start`, `end` e `cutoff`; não há campo livre `assumptions`. `insufficient` usa `missing_information` com o identificador da lacuna do catálogo. Campos incompatíveis ou desconhecidos são rejeitados. A/B mantêm interface SQL; C usa planos controlados. SQL livre está bloqueado enquanto não houver executor isolado validado. Nenhuma condição é silenciosamente convertida em outra para fazê-la funcionar.
+Na implementação offline v0.2, `metric_requests` é uma lista de planos com `metric_id`, `start`, `end` e `cutoff`; não há campo livre `assumptions`. `insufficient` usa `missing_information` com o identificador da lacuna do catálogo. Campos incompatíveis ou desconhecidos são rejeitados. A/B mantêm interface SQL; C usa planos controlados e admite SQL direto em perguntas fora do catálogo conforme o protocolo. SQL livre é bloqueado por padrão; uma opção explícita no contrato do runner usa o executor Docker isolado, ainda sujeito a revisão final antes da coleta. Nenhuma condição é silenciosamente convertida em outra para fazê-la funcionar.
 
 ## Rubrica por item
 

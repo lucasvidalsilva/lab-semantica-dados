@@ -20,6 +20,7 @@ from lab_semantica.contracts import Response, timestamp
 from lab_semantica.data import DEFAULT_SEED, generate_dataset
 from lab_semantica.database import connect, load_dataset
 from lab_semantica.evaluation import Judgment, evaluate
+from lab_semantica.isolated import run_sql
 from lab_semantica.reference import reference_results
 
 SCRIPT_PATH = CATALOGUE_PATH.with_name("scripted-responses.json")
@@ -30,17 +31,39 @@ class BlockedQuery(ValueError):
 
 
 def execute_response(
-    connection: duckdb.DuckDBPyConnection,
+    connection: duckdb.DuckDBPyConnection | None,
     condition: str,
     response: Response,
     audit_queries: list[dict[str, object]] | None = None,
+    isolated_dataset_dir: Path | None = None,
+    docker_exe: str = "docker",
 ) -> tuple[dict[str, int], list[dict[str, object]]]:
     if condition not in {"A", "B", "C"}:
         raise ValueError("Unknown condition")
     if response.sql is not None:
-        raise BlockedQuery("Arbitrary SQL disabled: isolated executor not available")
+        if isolated_dataset_dir is None:
+            raise BlockedQuery("Arbitrary SQL disabled: isolated executor not available")
+        queries = [] if audit_queries is None else audit_queries
+        queries.append(
+            {
+                "sql": response.sql,
+                "parameters": {},
+                "status": "attempted",
+                "executor": "docker_isolated",
+            }
+        )
+        output = run_sql(response.sql, isolated_dataset_dir, docker_exe)
+        if output["columns"] != list(response.interpretation_ids) or len(output["rows"]) != 1:
+            raise ValueError("SQL result must have one row and columns named by interpretation IDs")
+        values = output["rows"][0]
+        if any(type(value) is not int for value in values):
+            raise ValueError("SQL result values must be integers")
+        queries[-1]["status"] = "success"
+        return dict(zip(response.interpretation_ids, values, strict=True)), queries
     if response.metric_requests and condition != "C":
         raise BlockedQuery("A/B require SQL; controlled metric requests are exclusive to C")
+    if response.metric_requests and connection is None:
+        raise ValueError("Controlled metric requests require a database connection")
     values = {}
     queries = [] if audit_queries is None else audit_queries
     for request in response.metric_requests:

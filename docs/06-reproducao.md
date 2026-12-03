@@ -66,7 +66,7 @@ JSON usa UTF-8 sem BOM, chaves ordenadas, indentação de dois espaços e LF fin
 
 As evidências pequenas em `experiments/exp-001/*-reference.json` são mantidas no projeto; bancos e saídas regeneráveis ficam em `artifacts/`, ignorado pelo Git. Os valores manuais de Q01 não foram modificados. A fotografia do dataset ampliado é uma regressão gerada por esta execução, não um segundo oráculo independente. Alterar a geração exige justificar a mudança, atualizar sua versão e revisar fingerprints; nenhum dataset ou protocolo foi congelado para coleta principal.
 
-Esta pasta foi recebida sem `.git`; não há commit identificável nem diff Git nesta entrega. Os hashes permitem examinar os arquivos concretos, sem substituir revisão ou versionamento. O registro dos comandos e a reprodução em cópia limpa estão em [VALIDATION.md](../planning/VALIDATION.md).
+A pasta inicial foi recebida sem `.git`; posteriormente o repositório foi inicializado, versionado e enviado ao GitHub privado após autorização do mantenedor. Os hashes permitem examinar os arquivos concretos, sem substituir revisão ou versionamento. O registro dos comandos e a reprodução em cópia limpa da fase 1 estão em [VALIDATION.md](../planning/VALIDATION.md).
 
 Na continuidade, Git local foi inicializado e `origin` configurado, ainda sem commit ou push. O registro acima descreve a condição original da fase 1.
 

@@ -13,7 +13,7 @@ def run_sql(sql: str, dataset_dir: Path, docker_exe: str = "docker") -> dict[str
     database = (dataset_dir / "dataset.duckdb").resolve(strict=True)
     if not database.is_file():
         raise ValueError("Dataset path must be a file")
-    mount = f"type=bind,src={database.parent},dst=/data,readonly"
+    mount = f"type=bind,src={database},dst=/data/dataset.duckdb,readonly"
     command = [
         docker_exe,
         "run",

@@ -16,15 +16,15 @@
 
 Aceite: checkout limpo reproduz fixture e resultados sem rede nem API após instalar dependências; testes e lint executados; nenhuma métrica de LLM simulada como real.
 
-Evidência e limites: [validação local](VALIDATION.md). A pasta recebida não contém `.git`; a reprodução limpa foi verificada por cópia dos arquivos de projeto, sem reutilizar `.venv` nem artefatos de saída. O protocolo continua rascunho; revisão humana, fontes integrais e licenciamento permanecem pendentes na fase 0.
+Evidência e limites: [validação local](VALIDATION.md). A reprodução limpa da fase 1 foi verificada por cópia dos arquivos de projeto, sem reutilizar `.venv` nem artefatos de saída; depois o Git foi inicializado e a CI Linux/Windows passou. O protocolo continua rascunho; revisão humana e leitura integral das fontes permanecem pendentes. Licença MIT foi confirmada posteriormente.
 
 ## Fase 2 — Catálogo e motor (fatia offline implementada)
 
 - [x] Construir rascunho de 18 itens principais e seis pilotos; validar IDs e referências.
 - [ ] Revisar com humano independente os itens e as rubricas antes de congelar.
 - [x] Implementar contrato estrito, contextos A/B/C, respostas fixas identificadas e runner offline.
-- [x] Implementar compilador controlado e bloqueio total de SQL livre; testar ausência de execução dos payloads negativos.
-- [ ] Integrar executor isolado de SQL livre a A/B e validar AST, limites e contratos de saída. Protótipo Docker foi testado separadamente; ainda não participa do runner.
+- [x] Implementar compilador controlado e bloqueio de SQL livre por padrão; testar ausência de execução dos payloads negativos no host.
+- [x] Integrar executor isolado de SQL livre ao contrato de A/B/C por opção explícita, com allowlist AST, limites e contrato de saída; validar em Docker local. O ensaio roteirizado padrão mantém SQL livre desativado.
 - [x] Implementar checagens automáticas, pendências humanas, eventos, hashes e relatório de engenharia.
 - [ ] Implementar adjudicação humana e reavaliação dos registros antes da análise principal.
 - [x] Preparar CI sem segredos, com ações fixadas por SHA completo verificado.
@@ -32,7 +32,7 @@ Evidência e limites: [validação local](VALIDATION.md). A pasta recebida não 
 
 Aceite: pipeline completo offline com respostas de teste identificadas; segurança revisada; falhas e denominadores registrados. Nenhuma execução externa sem aprovação.
 
-O ensaio dos seis pilotos funciona sem modelo instalado nem API. Bloqueios de A/B são evidência da proteção ativa, não desempenho inferior dessas condições. A fase não está concluída: isolamento de SQL, revisão humana, adjudicação e execução remota da CI continuam pendentes. Não iniciar coleta principal nem UI.
+O ensaio dos seis pilotos funciona sem API. Bloqueios de A/B no ensaio padrão são evidência da proteção ativa, não desempenho inferior dessas condições. A fase não está concluída: revisão humana, adjudicação e revisão final da execução isolada continuam pendentes. A CI Linux/Windows foi validada; testes Docker são opt-in locais. Não iniciar coleta principal nem UI.
 
 ## Fase 3 — Coleta e análise
 
