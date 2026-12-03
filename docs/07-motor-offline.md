@@ -49,7 +49,7 @@ A recebe schema, status, pergunta, parâmetros temporais e contexto comum. B acr
 
 `contracts.py` rejeita campos desconhecidos, ações incompatíveis, IDs arbitrários, datas sem timezone e planos inconsistentes. `answer` contém uma interpretação; `alternatives` contém pelo menos duas. Um plano possui somente `metric_id`, `start`, `end`, `cutoff`, sem fragmentos SQL nem dimensões livres. C executa templates próprios com parâmetros vinculados. Isso não é implementação completa de uma plataforma semântica.
 
-SQL livre é bloqueado em todas as condições antes de acessar o banco. A/B não são convertidas em C para contornar essa restrição. Os testes negativos usam um objeto que falha se qualquer chamada ao banco ocorrer; os payloads maliciosos não são executados no host. Ainda não há isolamento para consultas livres, validação AST, limites de processo ou testes em container. Essa pendência impede comparar A/B/C com um modelo real.
+SQL livre continua bloqueado no runner até a integração estar completa. A/B não são convertidas em C para contornar essa restrição. Existe agora um protótipo separado em `lab_semantica/isolated.py` e `sandbox/`: ele envia SQL por stdin a um contêiner Docker descartável, com dataset sintético somente leitura, rede desabilitada, filesystem de contêiner somente leitura, usuário sem privilégios, capacidades removidas e limites de memória, CPU, processos, tempo e saída. O código do modelo não é executado no host. O protótipo foi validado com consultas e testes negativos em Docker local, mas falta análise AST de SELECT/CTE, integração com o contrato do runner e revisão de segurança. A pendência ainda impede comparar A/B/C com um modelo real.
 
 ## Ensaio reproduzível
 

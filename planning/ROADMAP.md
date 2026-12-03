@@ -24,7 +24,7 @@ Evidência e limites: [validação local](VALIDATION.md). A pasta recebida não 
 - [ ] Revisar com humano independente os itens e as rubricas antes de congelar.
 - [x] Implementar contrato estrito, contextos A/B/C, respostas fixas identificadas e runner offline.
 - [x] Implementar compilador controlado e bloqueio total de SQL livre; testar ausência de execução dos payloads negativos.
-- [ ] Implementar e validar executor isolado para SQL livre de A/B; não executar no host.
+- [ ] Integrar executor isolado de SQL livre a A/B e validar AST, limites e contratos de saída. Protótipo Docker foi testado separadamente; ainda não participa do runner.
 - [x] Implementar checagens automáticas, pendências humanas, eventos, hashes e relatório de engenharia.
 - [ ] Implementar adjudicação humana e reavaliação dos registros antes da análise principal.
 - [x] Preparar CI sem segredos, com ações fixadas por SHA completo verificado.
