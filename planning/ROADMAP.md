@@ -37,7 +37,7 @@ O ensaio dos seis pilotos funciona sem modelo instalado nem API. Bloqueios de A/
 ## Fase 3 — Coleta e análise
 
 - [ ] Ler fontes integrais, revisar piloto, congelar protocolo e hashes.
-- [ ] Aprovar modelo local, licença, parâmetros, limites de recursos e retenção; executar coleta. Orçamento de provedor: zero.
+- [ ] Aprovar modelo local, parâmetros, limites de recursos e retenção após piloto; executar coleta. Orçamento de provedor: zero. Ollama e Qwen3 4B foram instalados e passaram por uma sondagem técnica, sem coleta principal.
 - [ ] Gerar relatório a partir dos registros e revisar erros.
 
 Aceite: manifesto, dados, métricas, consultas, limites e resultados negativos auditáveis; reprodução local da avaliação.
