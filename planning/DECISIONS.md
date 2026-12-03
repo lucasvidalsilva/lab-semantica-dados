@@ -49,3 +49,10 @@ As decisões de implementação acima precedem qualquer coleta principal; mudan�
 | D22 | IDs e números corretos não bastam para julgar explicações | Sucesso estrutural gera pendência humana, não `adequate` automático. Manter contagens de pendências e falhas, sem publicar métricas de desempenho para o ensaio roteirizado. Adjudicação permanece pendente. |
 
 As respostas do mantenedor confirmam público, orçamento, autoria e licença; não substituem revisão integral das fontes nem congelamento do protocolo. Sem novo orçamento explícito, custo de provedor continua proibido.
+
+## Verificação bibliográfica e revisão externa — continuação
+
+| ID | Divergência ou lacuna | Resolução e evidência | Estado / revisão |
+|---|---|---|---|
+| D23 | R01 apontava ao resumo SIGMOD 1979, enquanto a fundamentação usa a exposição extensa do mesmo tema. | Referência corrigida para o artigo completo de Codd em *ACM Transactions on Database Systems*, 4(4), 397–434, DOI 10.1145/320107.320109; o resumo SIGMOD permanece identificado. Metadados conferidos em registros bibliográficos e cópia do artigo. | Corrigida; leitura crítica integral das fontes ainda pendente. |
+| D24 | Revisão independente foi aceita pelo mantenedor, mas o repositório está privado. | Preparado [documento único](REVIEW_PACKET.md), com 18 perguntas, contexto, referências propostas e formulário de parecer. O mantenedor confirmou que pedirá a revisão. Nenhuma aprovação ou alteração de rubrica presumida. | Aguardando parecer humano. |
