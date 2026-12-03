@@ -98,3 +98,9 @@ Git local foi inicializado com branch main e origin `https://github.com/lucasvid
 O workflow local usa `contents: read`, checkout sem persistência de credencial, uv fixo e nenhuma credencial de provedor. SHAs verificados na API oficial do GitHub: checkout v4 aponta ao commit `11d5960a326750d5838078e36cf38b85af677262`; setup-uv v6 é uma tag anotada `d0d8abe699bfb85fec6de9f7adb5ae17292296ff` cujo objeto é o commit `d0cc045d04ccac9d8b7881df0226f9e82c39688e`. O workflow fixa os commits, não a tag mutável. Não foi executado no GitHub nem validado localmente em Linux.
 
 Permanecem pendentes: revisão independente de perguntas e fontes, adjudicação, executor realmente isolado, piloto com modelo local, congelamento e coleta principal. Bloqueios de A/B no ensaio não sustentam comparação com C. Não há métricas de adequação de LLM nem alegação de projeto de pesquisa concluído.
+
+## Git e CI — continuidade
+
+Após liberação explícita do mantenedor, o commit inicial `2a8d6e550f420e0421f3852c09682cb9152da81d` foi enviado para `main` em `lucasvidalsilva/lab-semantica-dados`. A autoria usa o usuário GitHub e email `noreply`; o repositório está privado. `git ls-remote` confirmou que `origin/main` aponta para o mesmo SHA e a árvore local estava limpa após o envio. Não foi criada história artificial.
+
+A [execução 47006766512](https://github.com/lucasvidalsilva/lab-semantica-dados/actions/runs/47006766512) terminou com sucesso em Ubuntu e Windows: instalação, 91 testes, lint, formatação e ensaio roteirizado. O GitHub avisou que checkout v4 e setup-uv v6 usam Node 20 depreciado, embora tenham executado em Node 24 forçado. A atualização seguinte fixa checkout v5 no commit `fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09` e setup-uv v7.6.0 no commit `37802adc94f370d6bfd71619e3f0bf239e1f3b78`; os arquivos `action.yml` desses commits declaram Node 24. A nova CI ainda precisa ser observada.

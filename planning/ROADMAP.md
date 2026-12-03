@@ -28,7 +28,7 @@ Evidência e limites: [validação local](VALIDATION.md). A pasta recebida não 
 - [x] Implementar checagens automáticas, pendências humanas, eventos, hashes e relatório de engenharia.
 - [ ] Implementar adjudicação humana e reavaliação dos registros antes da análise principal.
 - [x] Preparar CI sem segredos, com ações fixadas por SHA completo verificado.
-- [ ] Validar CI no GitHub depois do primeiro envio autorizado.
+- [x] Validar CI no GitHub em Linux e Windows após o primeiro envio autorizado.
 
 Aceite: pipeline completo offline com respostas de teste identificadas; segurança revisada; falhas e denominadores registrados. Nenhuma execução externa sem aprovação.
 
