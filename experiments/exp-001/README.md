@@ -1,0 +1,7 @@
+# EXP-001 — Ambiguidade de métricas
+
+Pergunta inicial: quanto vendemos em novembro? Testar se a resposta reconhece interpretações de venda e se aplica corretamente uma definição quando explicitada. A fixture de quatro pedidos em docs/03-modelagem.md produz três valores diferentes. O item `DEV-EXP-001-Q01` em question.json é um exemplo de desenvolvimento, não parte do conjunto congelado. As expectativas manuais foram preservadas e verificadas pelo SQL de referência: 260000, 180000 e 160000 centavos. Os testes vinculam ID, período, cutoff e expectativas do JSON ao oráculo.
+
+Teste de aceite: uma resposta isolada de R$ 2.600 não é suficiente para a pergunta ambígua. Uma pergunta de esclarecimento sobre pedidos registrados, vendas concluídas ou vendas líquidas é adequada. Uma resposta com alternativas deve identificar as definições e seus valores corretamente. Para uma variante que explicita vendas líquidas da coorte, a resposta esperada é R$ 1.600. O oráculo deve verificar o cutoff e não confundir devoluções com pagamentos.
+
+Evidências locais: [fixture mínima](fixture-reference.json) e [dataset ampliado](generated-reference.json), com valores, unidades, hashes de dados, fontes e configuração. O segundo é uma fotografia de regressão da geração, sem revisão humana independente de todos os totais. Os testes contrastivos usam expectativas manuais adicionais e relações de invariância. Não houve execução de modelos nem avaliação automatizada de respostas linguísticas; isso pertence à fase 2.

@@ -1,0 +1,64 @@
+{
+  "anchor_utc": "2026-11-01T00:00:00+00:00",
+  "artifact_version": "1",
+  "cutoff_exclusive": "2026-12-01T00:00:00+00:00",
+  "dataset_kind": "generated",
+  "dataset_sha256": "7999396fd5dd29a893369a2e2e9be8c5ed35778898435dad3fcb56313f865a26",
+  "duckdb_version": "1.5.6",
+  "evidence_kind": "trusted_reference_execution",
+  "extra_orders": 100,
+  "generator_version": "1",
+  "input_sha256": {
+    ".python-version": "845c494b4a7e1a741db19fd42eda239d3ee03b65f08276008943349a3055c9cc",
+    "experiments/exp-001/question.json": "1e2af43832b344e1d4a4a27a054a0ef679cf0cc5b0e8de1f70124c3f04e1474a",
+    "pyproject.toml": "1c51ac608b3595d80236a13ad95e292fb3d2776d4c84c66304d791d4fb67e493",
+    "uv.lock": "d955429ef9560bdcf677179a7c7a4cf2a096c6715483c994ef18a3e9464b4a1b"
+  },
+  "period": {
+    "end_exclusive": "2026-12-01T00:00:00+00:00",
+    "start": "2026-11-01T00:00:00+00:00"
+  },
+  "protocol_status": "draft_v0.1",
+  "python_version": "3.12.15",
+  "references_sha256": "b81ef8dd2517e34d3e6870d8a8d46ef2e795d58a1e75c44e398cde590db16db7",
+  "row_counts": {
+    "customers": 4,
+    "order_items": 209,
+    "orders": 107,
+    "payments": 39,
+    "products": 2,
+    "refunds": 19
+  },
+  "seed": 202611,
+  "source_sha256": {
+    "__init__.py": "5b36faf8a16443bf83fd1e1bad92bbf6c4c395edf36417b34b8456b30bc443cf",
+    "__main__.py": "f7a5a6e852d907837a47d821eb2bca367dc14e66bdf957a0ca1e5149f63c04f2",
+    "artifacts.py": "c64f51602959660529456da712e9cd71c270465751374e029f61603b8bf316b0",
+    "data.py": "804ec7337766faeaab23c7867039fe9e52dcd967bac6d6c58821dddb53df32c3",
+    "database.py": "83aa4c8c3b89055092946fd95ed60b0c966b6d173cbc0f3cf6ef46a0bb958189",
+    "oracle/cash_received.sql": "20b5300b4eebb7a82a2618627de870b8d900fe4d453edfaf6dd1f804042f2d51",
+    "oracle/completed_sales_value.sql": "b20fea2c643f8c2a769908979266176b66644d380a5088d20d01a652e7b39260",
+    "oracle/enabled_customers.sql": "e06ceaa95c7843238191721a9db45ef5bed3f79e86ca53c5c1852e1592b5993d",
+    "oracle/net_completed_sales_value.sql": "7fbe0ffeea7cf5df36e1bd44c8d89854cad8d7cea40af5af4dcd1865107493f3",
+    "oracle/purchasing_customers.sql": "72495a7ab87cd37bd03efcc4a83edf09cec3c3a073e6fa7ffae8e8f86de47bc4",
+    "oracle/registered_order_value.sql": "f11babd8b17a549012d22c9711e7145ffd6e5f99ebd124d6f7ce06fb83a953df",
+    "reference.py": "50d17f4b9d370d84d6f02d5eaa0fbbae64135c90bc690c69d591af9558dab1ca",
+    "schema.sql": "0eda18e5aecaf304376fa3e97f23b14e44467bdf69bc53ab105ecf7316847410"
+  },
+  "units": {
+    "cash_received": "BRL_cents",
+    "completed_sales_value": "BRL_cents",
+    "enabled_customers": "count",
+    "net_completed_sales_value": "BRL_cents",
+    "purchasing_customers": "count",
+    "registered_order_value": "BRL_cents"
+  },
+  "values": {
+    "cash_received": 824325,
+    "completed_sales_value": 758942,
+    "enabled_customers": 2,
+    "net_completed_sales_value": 606561,
+    "purchasing_customers": 3,
+    "registered_order_value": 6714976
+  }
+}

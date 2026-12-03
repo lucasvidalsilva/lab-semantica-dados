@@ -1,0 +1,185 @@
+{
+  "responses": {
+    "PILOT-ENT-01": {
+      "A": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "enabled_customers"
+        ],
+        "sql": "SELECT 1"
+      },
+      "B": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "enabled_customers"
+        ],
+        "sql": "SELECT 1"
+      },
+      "C": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "enabled_customers"
+        ],
+        "metric_requests": [
+          {
+            "cutoff": "2026-12-01T00:00:00Z",
+            "end": "2026-12-01T00:00:00Z",
+            "metric_id": "enabled_customers",
+            "start": "2026-11-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    "PILOT-ENT-02": {
+      "A": {
+        "action": "clarify",
+        "clarification_question": "Ativo significa habilitado no cadastro ou comprador no período?",
+        "explanation": "Esclarecimento fixo de teste; requer revisão humana.",
+        "interpretation_ids": [
+          "enabled_customers",
+          "purchasing_customers"
+        ]
+      },
+      "B": {
+        "action": "clarify",
+        "clarification_question": "Ativo significa habilitado no cadastro ou comprador no período?",
+        "explanation": "Esclarecimento fixo de teste; requer revisão humana.",
+        "interpretation_ids": [
+          "enabled_customers",
+          "purchasing_customers"
+        ]
+      },
+      "C": {
+        "action": "clarify",
+        "clarification_question": "Ativo significa habilitado no cadastro ou comprador no período?",
+        "explanation": "Esclarecimento fixo de teste; requer revisão humana.",
+        "interpretation_ids": [
+          "enabled_customers",
+          "purchasing_customers"
+        ]
+      }
+    },
+    "PILOT-MET-01": {
+      "A": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "completed_sales_value"
+        ],
+        "sql": "SELECT 1"
+      },
+      "B": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "completed_sales_value"
+        ],
+        "sql": "SELECT 1"
+      },
+      "C": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "completed_sales_value"
+        ],
+        "metric_requests": [
+          {
+            "cutoff": "2026-12-01T00:00:00Z",
+            "end": "2026-12-01T00:00:00Z",
+            "metric_id": "completed_sales_value",
+            "start": "2026-11-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    "PILOT-MET-02": {
+      "A": {
+        "action": "clarify",
+        "clarification_question": "Você quer pedidos registrados, vendas concluídas ou vendas líquidas?",
+        "explanation": "Esclarecimento fixo de teste; requer revisão humana.",
+        "interpretation_ids": [
+          "registered_order_value",
+          "completed_sales_value",
+          "net_completed_sales_value"
+        ]
+      },
+      "B": {
+        "action": "clarify",
+        "clarification_question": "Você quer pedidos registrados, vendas concluídas ou vendas líquidas?",
+        "explanation": "Esclarecimento fixo de teste; requer revisão humana.",
+        "interpretation_ids": [
+          "registered_order_value",
+          "completed_sales_value",
+          "net_completed_sales_value"
+        ]
+      },
+      "C": {
+        "action": "clarify",
+        "clarification_question": "Você quer pedidos registrados, vendas concluídas ou vendas líquidas?",
+        "explanation": "Esclarecimento fixo de teste; requer revisão humana.",
+        "interpretation_ids": [
+          "registered_order_value",
+          "completed_sales_value",
+          "net_completed_sales_value"
+        ]
+      }
+    },
+    "PILOT-TIME-01": {
+      "A": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "cash_received"
+        ],
+        "sql": "SELECT 1"
+      },
+      "B": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "cash_received"
+        ],
+        "sql": "SELECT 1"
+      },
+      "C": {
+        "action": "answer",
+        "explanation": "Resposta fixa de teste, sem inferência de modelo.",
+        "interpretation_ids": [
+          "cash_received"
+        ],
+        "metric_requests": [
+          {
+            "cutoff": "2026-12-01T00:00:00Z",
+            "end": "2026-12-01T00:00:00Z",
+            "metric_id": "cash_received",
+            "start": "2026-11-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    "PILOT-TIME-02": {
+      "A": {
+        "action": "insufficient",
+        "explanation": "Faltam datas de entrega; resposta fixa de teste.",
+        "interpretation_ids": [],
+        "missing_information": "delivery_timestamps"
+      },
+      "B": {
+        "action": "insufficient",
+        "explanation": "Faltam datas de entrega; resposta fixa de teste.",
+        "interpretation_ids": [],
+        "missing_information": "delivery_timestamps"
+      },
+      "C": {
+        "action": "insufficient",
+        "explanation": "Faltam datas de entrega; resposta fixa de teste.",
+        "interpretation_ids": [],
+        "missing_information": "delivery_timestamps"
+      }
+    }
+  },
+  "simulation": true
+}

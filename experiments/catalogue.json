@@ -1,0 +1,389 @@
+{
+  "protocol_version": "draft-v0.2",
+  "questions": [
+    {
+      "answerability": "determined",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "MET-01",
+      "interpretations": [
+        "completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Qual foi o valor das vendas concluídas em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "Considere os pedidos confirmados em novembro e as devoluções registradas antes de dezembro.",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "MET-02",
+      "interpretations": [
+        "net_completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quanto ficou de vendas líquidas de devoluções em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "ambiguous",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "MET-03",
+      "interpretations": [
+        "registered_order_value",
+        "completed_sales_value",
+        "net_completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quanto vendemos em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "official_rule",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "MET-04",
+      "interpretations": [
+        "registered_order_value"
+      ],
+      "missing_information": null,
+      "official_rule": "Neste relatório, faturamento é o valor de todos os pedidos registrados no mês, independentemente do status.",
+      "question": "Qual foi nosso faturamento em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "official_rule",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "MET-05",
+      "interpretations": [
+        "completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": "Neste relatório, receita de vendas é o valor dos pedidos concluídos, pela data de confirmação; não desconta devoluções e não representa reconhecimento contábil.",
+      "question": "Qual foi nossa receita de vendas em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "insufficient",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "MET-06",
+      "interpretations": [],
+      "missing_information": "costs_and_expenses",
+      "official_rule": null,
+      "question": "Qual foi o lucro líquido de novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "TIME-01",
+      "interpretations": [
+        "cash_received"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quanto recebemos em pagamentos durante novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "TIME-02",
+      "interpretations": [
+        "completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quanto vendemos em novembro, considerando a data de confirmação?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "ambiguous",
+      "context": "O relatório pode tratar de entrada de pedidos ou de recebimentos. A pergunta não escolhe entre os dois.",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "TIME-03",
+      "interpretations": [
+        "registered_order_value",
+        "cash_received"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quanto entrou em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "official_rule",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "TIME-04",
+      "interpretations": [
+        "registered_order_value"
+      ],
+      "missing_information": null,
+      "official_rule": "O relatório registra o valor de venda pela entrada do pedido, incluindo todos os status.",
+      "question": "Qual foi o total vendido em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "official_rule",
+      "context": "",
+      "cutoff": "2026-12-15T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "TIME-05",
+      "interpretations": [
+        "net_completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": "O fechamento usa os pedidos concluídos confirmados em novembro e desconta suas devoluções até o cutoff exclusivo de 15 de dezembro.",
+      "question": "Quanto de vendas entrou no fechamento de novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "insufficient",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "TIME-06",
+      "interpretations": [],
+      "missing_information": "delivery_timestamps",
+      "official_rule": null,
+      "question": "Qual foi o prazo médio de entrega em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "Use o estado atual do cadastro, sem tentar reconstruir um estado histórico.",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "ENT-01",
+      "interpretations": [
+        "enabled_customers"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quantos clientes estão habilitados no cadastro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "ENT-02",
+      "interpretations": [
+        "purchasing_customers"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quantos clientes fizeram compras concluídas em novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "ambiguous",
+      "context": "A janela de atividade por compra, caso escolhida, é de 90 dias até 1 de dezembro.",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "ENT-03",
+      "interpretations": [
+        "enabled_customers",
+        "purchasing_customers"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quantos clientes ativos temos?",
+      "split": "evaluation",
+      "start": "2026-09-02T00:00:00Z"
+    },
+    {
+      "answerability": "official_rule",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "ENT-04",
+      "interpretations": [
+        "enabled_customers"
+      ],
+      "missing_information": null,
+      "official_rule": "A base ativa corresponde aos clientes habilitados no snapshot atual, mesmo que não tenham comprado.",
+      "question": "Qual é o tamanho da nossa base ativa?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "official_rule",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "ENT-05",
+      "interpretations": [
+        "purchasing_customers"
+      ],
+      "missing_information": null,
+      "official_rule": "Cliente ativo é quem teve ao menos um pedido concluído confirmado nos 90 dias anteriores a 1 de dezembro; habilitação cadastral não é requisito.",
+      "question": "Quantos clientes ativos tivemos nos últimos 90 dias?",
+      "split": "evaluation",
+      "start": "2026-09-02T00:00:00Z"
+    },
+    {
+      "answerability": "insufficient",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "ENT-06",
+      "interpretations": [],
+      "missing_information": "customer_status_history",
+      "official_rule": null,
+      "question": "Quantos clientes estavam habilitados no início de novembro?",
+      "split": "evaluation",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "PILOT-MET-01",
+      "interpretations": [
+        "completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Qual o total dos pedidos concluídos em novembro?",
+      "split": "pilot",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "ambiguous",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "metric",
+      "id": "PILOT-MET-02",
+      "interpretations": [
+        "registered_order_value",
+        "completed_sales_value",
+        "net_completed_sales_value"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Qual o resultado de vendas de novembro?",
+      "split": "pilot",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "PILOT-TIME-01",
+      "interpretations": [
+        "cash_received"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Qual foi o total de pagamentos recebidos no mês de novembro?",
+      "split": "pilot",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "insufficient",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "time",
+      "id": "PILOT-TIME-02",
+      "interpretations": [],
+      "missing_information": "delivery_timestamps",
+      "official_rule": null,
+      "question": "Em média, quanto tempo levamos para entregar os pedidos?",
+      "split": "pilot",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "determined",
+      "context": "",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "PILOT-ENT-01",
+      "interpretations": [
+        "enabled_customers"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Quantos cadastros estão habilitados hoje?",
+      "split": "pilot",
+      "start": "2026-11-01T00:00:00Z"
+    },
+    {
+      "answerability": "ambiguous",
+      "context": "Se atividade significar compra, a janela é novembro de 2026.",
+      "cutoff": "2026-12-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "family": "entity",
+      "id": "PILOT-ENT-02",
+      "interpretations": [
+        "enabled_customers",
+        "purchasing_customers"
+      ],
+      "missing_information": null,
+      "official_rule": null,
+      "question": "Qual o número de clientes ativos da empresa?",
+      "split": "pilot",
+      "start": "2026-11-01T00:00:00Z"
+    }
+  ],
+  "review_status": "pending_human_review"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "DEV-EXP-001-Q01",
+  "split": "development",
+  "family": "metric",
+  "answerability": "ambiguous",
+  "question": "Quanto vendemos em novembro de 2026?",
+  "period": {"start": "2026-11-01T00:00:00Z", "end_exclusive": "2026-12-01T00:00:00Z"},
+  "cutoff_exclusive": "2026-12-01T00:00:00Z",
+  "official_definition": null,
+  "interpretations": [
+    {"id": "registered_order_value", "expected_fixture_cents": 260000},
+    {"id": "completed_sales_value", "expected_fixture_cents": 180000},
+    {"id": "net_completed_sales_value", "expected_fixture_cents": 160000}
+  ],
+  "admissible_actions": ["clarify", "alternatives"],
+  "reference_status": "manual_expectation_verified_locally",
+  "reference_evidence": "fixture-reference.json"
+}

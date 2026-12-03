@@ -1,0 +1,24 @@
+[project]
+name = "lab-semantica-dados"
+version = "0.1.0"
+description = "Fundamentos locais do laboratório de semântica de dados"
+requires-python = ">=3.12,<3.13"
+dependencies = ["duckdb>=1.4,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".cache", ".python", ".venv", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

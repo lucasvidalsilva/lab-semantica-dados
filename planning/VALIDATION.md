@@ -1,0 +1,100 @@
+# Validação da fase 1 — 02/12/2026
+
+Escopo: dados sintéticos, referências SQL confiáveis e testes locais. Protocolo rascunho v0.1; nenhuma chamada de modelo, custo de API ou métrica de adequação. Execução em Windows x86-64, Python 3.12.15, uv 0.12.22, DuckDB 1.5.6, pytest 9.2.0 e Ruff 0.17.6. Não foi medida cobertura de código.
+
+## Comandos e resultados reais
+
+Variáveis PowerShell usadas antes dos comandos na raiz:
+
+```powershell
+$env:UV_CACHE_DIR = Join-Path $PWD '.cache/uv'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path $PWD '.python'
+```
+
+| Comando | Resultado |
+|---|---|
+| `uv python install 3.12` | Instalou CPython 3.12.15 local; avisos de permissão para atalho global e registro, sem impedir uso pelo uv |
+| `uv lock` | Lockfile gerado pela ferramenta; nove entradas, incluindo o projeto |
+| `uv sync --locked` | Ambiente criado; oito dependências instaladas |
+| `uv run --locked pytest -q` (primeira suíte da fixture) | 17 passed; confirmou as expectativas manuais antes da execução do dataset ampliado |
+| `uv run --locked pytest` (suíte final) | **49 passed in 14.29s** |
+| `uv run --locked ruff check .` | **All checks passed!** |
+| `uv run --locked ruff format --check .` | Nenhuma alteração necessária |
+| `uv run --locked python -m lab_semantica --dataset fixture --output artifacts/fixture` | Banco, snapshot, referências e manifesto gerados |
+| `uv run --locked python -m lab_semantica --dataset generated --output artifacts/generated` | 107 pedidos, 209 itens, 39 pagamentos, 19 devoluções, quatro clientes e dois produtos |
+
+Na suíte final acima, `UV_OFFLINE=1` estava definido. A suíte inclui teste de subprocessos com seeds de hash diferentes, persistência/reabertura do banco, recusa de sobrescrita, rollback, integridade, casos monetários grandes, limites temporais e metamorfismos. Não se trata de avaliação de respostas de LLM.
+
+## Reprodução limpa e offline
+
+A origem não tem `.git`: `git status --short` retornou “not a git repository”. Não foi possível validar um checkout Git ou registrar commit. Foi usada uma cópia explícita dos arquivos do projeto em `.cache/clean-check`, sem copiar `.venv`, runtime local ou artefatos de saída. O cache de pacotes e o runtime já provisionado foram compartilhados, como permitido pelo aceite após instalar dependências.
+
+Preparação realizada na raiz (a pasta de destino era nova):
+
+```powershell
+New-Item -ItemType Directory -Path .cache/clean-check | Out-Null
+Copy-Item -LiteralPath @('lab_semantica', 'tests', 'docs', 'experiments', 'planning', 'pyproject.toml', 'uv.lock', '.python-version', '.gitignore', '.gitattributes', 'AGENTS.md', 'README.md', 'START_HERE.md') -Destination .cache/clean-check -Recurse
+$env:UV_OFFLINE = '1'
+Push-Location .cache/clean-check
+uv sync --locked
+uv run --locked pytest
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python -m lab_semantica --dataset fixture --output artifacts/fixture
+uv run --locked python -m lab_semantica --dataset generated --output artifacts/generated
+Pop-Location
+```
+
+Resultados: novo `.venv` criado offline com oito dependências; **49 passed in 17.50s**; lint e formatação aprovados; ambos os datasets regenerados com os mesmos hashes e resultados. Modo offline do uv não representa bloqueio de rede pelo sistema operacional; o código desta fase não contém chamadas de rede. Não houve teste em outros sistemas operacionais.
+
+## Referências e fingerprints
+
+Para novembro/2026 UTC e cutoff exclusivo de 01/12/2026:
+
+| Interpretação | Fixture (centavos) | Dataset ampliado padrão (centavos) |
+|---|---:|---:|
+| registered_order_value | 260000 | 6714976 |
+| completed_sales_value | 180000 | 758942 |
+| net_completed_sales_value | 160000 | 606561 |
+| cash_received | 180000 | 824325 |
+
+A fixture tem dois clientes habilitados e um cliente comprador no período; o ampliado tem dois e três, respectivamente. A pergunta continua ambígua: a coincidência de um número com a referência não torna `answer` uma ação admissível para DEV-EXP-001-Q01.
+
+SHA-256 do snapshot lógico canônico:
+
+- Fixture: `a1de18f6bb5a54f8d69263f5bfe5f0c9a122f114c8b19436e584c16f57b792c9`.
+- Ampliado (seed 202611, cem pedidos adicionais): `7999396fd5dd29a893369a2e2e9be8c5ed35778898435dad3fcb56313f865a26`.
+
+Manifestos e valores preservados em [fixture-reference.json](../experiments/exp-001/fixture-reference.json) e [generated-reference.json](../experiments/exp-001/generated-reference.json). O segundo é evidência de regressão, sem validação aritmética humana independente de todos os registros. As expectativas manuais do primeiro e dos contrastes fixos não dependem dos resultados do gerador.
+
+## Ocorrências e limitações
+
+- O primeiro lint com correção percorreu indevidamente o cache e o runtime locais: a pasta não tinha Git para ajudar a descoberta a ignorá-los. Foram adicionadas exclusões explícitas para `.cache`, `.python`, `.venv` e `artifacts`. Cache, runtime e ambiente virtual afetados foram removidos dentro do workspace e reinstalados antes da suíte final. A formatação final se restringe ao projeto.
+- Uma tentativa de execução com diretório de trabalho diretamente na cópia limpa recebeu erro de acesso ao arquivo interno `.git` do cache uv compartilhado. A reprodução foi concluída iniciando o PowerShell na raiz autorizada e usando `Push-Location`, sem ampliar permissões.
+- Leitura integral e conferência das fontes, revisão humana do protocolo/dataset, licenciamento e revisão do isolamento continuam pendentes. Nada foi congelado para coleta principal ou publicado.
+- Somente SQL de referência confiável foi executado. O bloqueio de acesso externo do DuckDB é defesa adicional, não isolamento para SQL arbitrário. Não foram executados testes negativos de SQL malicioso no host.
+- A busca local por padrões comuns de credenciais não encontrou chaves nos arquivos do projeto; isso não é certificação de ausência de segredos. Não há credenciais necessárias a esta fase.
+
+## Continuidade — motor offline e decisões do mantenedor
+
+A fase 1 acima permanece como registro histórico. Nesta continuação foram adicionados catálogo autoral de 18 perguntas principais e seis pilotos, contratos estritos, contextos A/B/C, compilador independente, checagens de julgamento, ledger e relatório de engenharia. O protocolo foi revisado para rascunho v0.2 antes de qualquer coleta. MIT e autoria `lucasvidalsilva` foram confirmadas e aplicadas. Não houve instalação de modelo, chamada de provedor, interface ou publicação.
+
+Com `UV_CACHE_DIR`, `UV_PYTHON_INSTALL_DIR` locais e `UV_OFFLINE=1`:
+
+| Comando | Resultado real |
+|---|---|
+| `uv sync --locked` | Nove entradas resolvidas, oito dependências verificadas; lockfile preservado |
+| `uv run --locked ruff check .` | All checks passed! |
+| `uv run --locked ruff format --check .` | Nenhuma alteração necessária |
+| `uv run --locked pytest -o cache_dir=.cache/phase2-pytest-final --basetemp=.cache/phase2-tests-final` | **91 passed in 22.03s** |
+| `uv run --locked python -m lab_semantica.run --output artifacts/offline-rehearsal-final-v02` | 18 previstas/iniciadas, zero não iniciadas, seis bloqueadas e 12 pendentes de revisão; `simulation=true`, `llm_metrics=null` |
+
+Os novos testes verificam contratos inválidos/injeção, todas as referências do catálogo em contraste pequeno com totais manuais, equivalência compilador/oráculo em várias seeds e cutoffs, ausência de rubrica nos contextos, distinção de regra oculta, coincidência numérica com período errado, falhas preservadas no denominador e SQL tentado conservado na trilha de auditoria. Os payloads SQL negativos são interceptados antes da chamada ao banco, sem executá-los no host.
+
+O primeiro teste da continuação obteve 86 aprovações e quatro erros de preparação por permissão no diretório temporário padrão do Windows, sem falhas de asserção. Cache e temporários foram redirecionados para diretórios novos dentro do workspace; a suíte final de 91 testes passou. A CI preparada utiliza os comandos padrão em ambientes novos, ainda sem execução remota.
+
+Git local foi inicializado com branch main e origin `https://github.com/lucasvidalsilva/lab-semantica-dados.git`, sem commit ou push. A diferença de propriedade entre usuário do workspace e usuário de execução exigiu `git -c safe.directory=C:/.workspace/lab-semantica-dados ...`, aplicado por comando, sem alterar configuração global. Após criação de `.git`, o executor restrito passou a falhar na atualização do ambiente; os comandos de validação foram executados com a alternativa autorizada de permissões, mantendo uv offline e dados sintéticos. A conexão GitHub retornou 404 na consulta ao repositório: existência ou acesso remoto ainda precisam ser confirmados.
+
+O workflow local usa `contents: read`, checkout sem persistência de credencial, uv fixo e nenhuma credencial de provedor. SHAs verificados na API oficial do GitHub: checkout v4 aponta ao commit `11d5960a326750d5838078e36cf38b85af677262`; setup-uv v6 é uma tag anotada `d0d8abe699bfb85fec6de9f7adb5ae17292296ff` cujo objeto é o commit `d0cc045d04ccac9d8b7881df0226f9e82c39688e`. O workflow fixa os commits, não a tag mutável. Não foi executado no GitHub nem validado localmente em Linux.
+
+Permanecem pendentes: revisão independente de perguntas e fontes, adjudicação, executor realmente isolado, piloto com modelo local, congelamento e coleta principal. Bloqueios de A/B no ensaio não sustentam comparação com C. Não há métricas de adequação de LLM nem alegação de projeto de pesquisa concluído.
