@@ -1,11 +1,15 @@
-﻿Uma consulta SQL pode executar sem erro e ainda responder à pergunta errada.
+Uma consulta SQL pode executar perfeitamente e, ainda assim, responder a uma pergunta diferente daquela que fizemos.
 
-No mesmo conjunto de sete pedidos sintéticos, “quanto vendemos em novembro?” produz R$ 2.760 em pedidos registrados, R$ 1.940 em vendas concluídas ou R$ 1.740 em vendas líquidas após devoluções. Cada valor segue uma regra diferente de data, status e corte.
+Pense em “quanto vendemos em novembro?”. Num conjunto de sete pedidos fictícios, encontrei três respostas possíveis: R$ 2.760 em pedidos registrados, R$ 1.940 em vendas concluídas e R$ 1.740 depois das devoluções consideradas até 30/11.
 
-Construí um laboratório reproduzível para tornar essas escolhas visíveis: dados determinísticos, SQL de referência, 18 perguntas catalogadas, testes contrastivos e um exemplo HTML que deixa alternar as definições. O README leva do enunciado à regra, ao código e à evidência. Também há uma CLI para conferir uma resposta JSON própria sem instalar modelo ou usar API paga.
+Os números não competem entre si. Cada um segue uma regra de data, estado e corte. O problema aparece quando apresentamos um deles sem dizer qual regra escolhemos.
 
-O protocolo propõe comparar schema isolado, definições documentadas e métricas governadas. Essa comparação com LLM **ainda não foi coletada**; os valores do carrossel são referências do dataset sintético, não taxas de acerto de modelo.
+Construí um laboratório para abrir essa caixa: dá para alternar as definições, ver os pedidos que entraram ou saíram, acompanhar o cálculo e ler o SQL de referência. Também usei o mesmo dataset para contrastar pagamentos, prazos e a definição de “cliente ativo”.
 
-Explore e questione: https://github.com/lucasvidalsilva/lab-semantica-dados
+O carrossel conta o caso e conecta a discussão à modelagem de dados e à pesquisa sobre perguntas ambíguas traduzidas em SQL. A investigação publicada é determinística e reproduzível. A comparação proposta com modelos de linguagem continua como extensão, sem resultados inventados.
 
-#SQL #EngenhariaDeDados #AnalyticsEngineering #DataQuality
+Antes de calcular uma métrica, precisamos saber o que ela significa.
+
+Explore o estudo: https://github.com/lucasvidalsilva/lab-semantica-dados
+
+#EngenhariaDeDados #SQL #AnalyticsEngineering

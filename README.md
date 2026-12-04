@@ -1,71 +1,66 @@
-﻿# Lab Semântica de Dados
+# O SQL está correto. A resposta também?
 
-![Ilustração original em pixel art: um terminal exibe três leituras para os mesmos dados](assets/readme-cover.png)
+![Terminal ilustrado com três leituras para os mesmos dados](assets/readme-cover.png)
 
-> **SQL válido não garante resposta adequada.** Este laboratório usa uma loja fictícia para separar o que foi perguntado, a definição de negócio aplicada e o número que a consulta devolve.
+Um gestor pergunta: **“Quanto vendemos em novembro?”** A consulta pode executar sem erro e ainda escolher uma definição que o gestor não pretendia. Este laboratório torna visível o caminho entre pergunta, regra de negócio, SQL e resultado.
 
-## Uma pergunta, três resultados
+<img src="assets/three-definitions.gif" width="720" alt="Os mesmos pedidos geram R$ 2.760 registrados, R$ 1.940 concluídos ou R$ 1.740 líquidos.">
 
-<img src="assets/three-definitions.gif" width="720" alt="Animação alternando pedidos registrados: R$ 2.760; vendas concluídas: R$ 1.940; vendas líquidas: R$ 1.740, no mesmo conjunto sintético de novembro.">
+## Uma pergunta, três leituras
 
-| Leitura de “quanto vendemos em novembro?” | Regra aplicada | Referência |
+| Definição | Registros e data usados | Valor |
 |---|---|---:|
-| Pedidos registrados | Itens de pedidos criados em novembro, qualquer status | **R$ 2.760** |
-| Vendas concluídas | Itens de pedidos confirmados em novembro | **R$ 1.940** |
-| Vendas líquidas | Concluídas, menos devoluções registradas até 30/11 | **R$ 1.740** |
+| **Pedidos registrados** | Pedidos criados em novembro, incluindo cancelado e estado desconhecido: 001, 002, 003, 004, 006 e 007 | **R$ 2.760** |
+| **Vendas concluídas** | Pedidos concluídos e confirmados em novembro: 001, 003, 005 e 007 | **R$ 1.940** |
+| **Vendas líquidas** | Os mesmos concluídos, menos a devolução de R$ 200 registrada até 30/11 | **R$ 1.740** |
 
-São **sete pedidos sintéticos fixos**, com datas, status e devoluções escolhidos para distinguir essas regras. “Pedidos registrados” não é sinônimo de receita: inclui pedidos que não foram concluídos. Os [SQLs de referência](lab_semantica/oracle/) e os [testes contrastivos](tests/test_reference.py) permitem conferir os valores.
+O pedido **005** foi criado em outubro e confirmado em novembro; o **006** foi criado em novembro e confirmado em dezembro. A devolução de **007** ocorreu em 01/12 e não entra no corte de 30/11. O valor registrado **não é receita**: contém um pedido cancelado e outro cujo estado é desconhecido. Nenhum dos três números, sozinho, revela qual definição o gestor tinha em mente.
 
-<details>
-<summary><strong>Abra um exemplo de ambiguidade real</strong></summary>
+> **[Explore os sete pedidos na demonstração interativa →](site/index.html)**
+> Abra o arquivo no navegador, sem instalação ou servidor. Alterne as definições para ver registros incluídos, devoluções, cálculo e SQL. O repositório permanece privado até a publicação autorizada.
 
-“Quanto vendemos em novembro?” não informa qual das três leituras usar. Sem uma regra adicional, uma resposta adequada precisa pedir esclarecimento ou mostrar alternativas identificadas. Um número isolado pode coincidir com uma consulta correta e ainda interpretar a pergunta de forma indevida. Esse é o item [MET-03](experiments/catalogue.json); a [rubrica](docs/04-avaliacao.md) separa execução de adequação semântica.
+## Por que isso importa?
 
-</details>
+Indicadores, dashboards e respostas geradas por IA podem parecer precisos enquanto aplicam datas, estados ou entidades diferentes. A checagem de execução responde **“a consulta rodou?”**. A checagem semântica pergunta **“esta regra atende à intenção?”**.
 
-## O estudo
+## O que foi demonstrado
 
-A pergunta de pesquisa é: **como regras de negócio explícitas mudam a adequação de respostas analíticas produzidas por um LLM?** O protocolo [v0.3](docs/02-metodologia.md) propõe comparar a mesma pergunta e o mesmo dataset em três condições:
+O [estudo determinístico](docs/08-resultados.md) cruza cálculos independentes por linhas com consultas DuckDB e mostra, no mesmo conjunto sintético:
 
-| Condição | Contexto disponível |
-|---|---|
-| **A** | Schema, tipos e pergunta |
-| **B** | A + definições de negócio |
-| **C** | B + catálogo de métricas com execução controlada |
+- **Tempo:** R$ 1.940 por confirmação em novembro; R$ 1.960 por criação em novembro com conclusão até 15/12.
+- **Corte:** R$ 1.740 em vendas líquidas com devoluções até 30/11; R$ 1.700 com corte em 14/12.
+- **Entidade:** dois clientes habilitados no cadastro atual; três compradores com conclusão em novembro.
+- **Dados ausentes:** não é possível calcular lucro líquido sem custos e despesas, nem prazo de entrega sem datas de entrega.
 
-O [catálogo](experiments/catalogue.json) tem **18 perguntas principais** de métricas, tempo e entidades, além de seis pilotos separados. Há perguntas determinadas, ambíguas, dependentes de regra e irrespondíveis por falta de dados. O revisor R1 examinou a naturalidade e a coerência conceitual dos 18 itens: 15 mantidos e três reescritos; o [parecer](docs/revisao-catalogo.md) delimita o que foi revisado.
+São **sete pedidos fixos** e **18 perguntas catalogadas**. As definições explícitas tornam determinadas algumas perguntas antes ambíguas; isso é uma conclusão lógica sobre os enunciados, **não** uma taxa de acerto de modelo.
 
-**Estado da evidência:** dataset, oráculo, contrato, compilador, checagens e ensaio offline estão implementados e testados. **Ainda não há coleta A/B/C com LLM**, nem conclusão de que B ou C melhora resultados. O SQL do oráculo ainda precisa de conferência independente antes do congelamento do protocolo.
+## Como funciona
 
-## Explore no repositório
+```text
+dados sintéticos fixos ──→ cálculo por linhas ──┐
+          │                                      ├─→ comparação → site/data.json
+          └─→ DuckDB + SQL de referência ───────┘                  │
+                    18 perguntas ───────────────────────→ demo estática
+```
 
-- [Exemplo HTML interativo](examples/contrast.html) — abra o arquivo localmente para alternar as três definições e ver o SQL; não requer servidor.
-- [Modelo de dados](docs/03-modelagem.md) e [schema DuckDB](lab_semantica/schema.sql) — grão, datas, status e centavos inteiros.
-- [Fixture EXP-001](experiments/exp-001/README.md) — quatro pedidos com expectativas manuais de R$ 2.600, R$ 1.800 e R$ 1.600.
-- [Avaliação](docs/04-avaliacao.md) — ações admissíveis, rubricas, métricas e denominadores.
-- [Arquitetura](docs/05-arquitetura.md), [reprodução](docs/06-reproducao.md) e [fundamentação](docs/01-fundamentacao.md) — implementação e limites do estudo.
+A [demonstração](site/index.html) lê um artefato gerado e versionado. O [catálogo](experiments/catalogue.json), o [modelo de dados](docs/03-modelagem.md), os [SQLs](lab_semantica/oracle/) e os [testes](tests/) permitem seguir cada resultado até os registros. Há também um [carrossel editorial de nove páginas](carousel/carrossel.pdf) e [seus PNGs](carousel/png/).
 
-## Rode e confira
+## Reproduza
 
 Requer [uv](https://docs.astral.sh/uv/getting-started/installation/) e Python 3.12. Na raiz do repositório:
 
 ```sh
 uv sync --locked
+uv run --locked python -m lab_semantica.findings
 uv run --locked pytest
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 ```
 
-Para testar uma resposta própria, edite o [JSON de TIME-04](examples/time04-response.json) e execute:
+O gerador confere cada referência com o SQL DuckDB antes de atualizar `site/data.json` e `site/data.js`. A [reprodução detalhada](docs/06-reproducao.md) explica fixture, hashes, execução e isolamento de SQL externo.
 
-```sh
-uv run --locked python -m lab_semantica.check_response --question TIME-04 --condition C --response examples/time04-response.json --output artifacts/minha-checagem
-```
+## Metodologia, referências e limites
 
-O exemplo calcula **196000 centavos** para pedidos registrados em novembro e concluídos até 15/12. `pending_review` indica que a checagem numérica passou, mas a explicação textual precisa de revisão humana. SQL fornecido nas condições A/B só roda com Docker isolado e opção explícita; veja [reprodução](docs/06-reproducao.md). Nenhum modelo, chave de API ou pagamento é necessário para explorar o laboratório.
+A [fundamentação](docs/01-fundamentacao.md), a [avaliação](docs/04-avaliacao.md) e as [fontes](docs/referencias.md) aprofundam as decisões. O [protocolo A/B/C](docs/02-metodologia.md) propõe uma comparação futura com modelo local; **não houve coleta principal com LLM**. Respostas roteirizadas são testes de engenharia, não resultados de IA. O dataset é pequeno e inteiramente fictício; ele demonstra a divergência entre regras, sem estimar sua frequência em empresas reais.
 
-## Apresentação
-
-O [carrossel em PDF](carousel/carrossel.pdf) resume o caso e o [texto do post](carousel/post.md) contextualiza a evidência. A arte em pixel art é original deste repositório, inspirada apenas pelo clima de computação retrô.
-
-Feito por [lucasvidalsilva](https://github.com/lucasvidalsilva) · [Licença MIT](LICENSE) · Dados inteiramente sintéticos.
+Feito por [Lucas Vidal](https://github.com/lucasvidalsilva) · [Licença MIT](LICENSE).

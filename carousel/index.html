@@ -1,76 +1,12 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lab Semântica de Dados — carrossel</title>
-  <link rel="stylesheet" href="slides.css">
-</head>
-<body>
-  <main>
-    <section class="slide cover">
-      <div class="top"><span class="brand">{ } lab<span class="accent">.</span>semântica</span><span>01 / 06</span></div>
-      <div class="cover-copy"><p class="kicker">LABORATÓRIO APLICADO · DADOS SINTÉTICOS</p><h1>SQL válido.<br><em>Resposta errada.</em></h1><p>Uma pergunta de negócio pode levar a consultas válidas e respostas diferentes. O que decide o resultado é a definição.</p></div>
-      <img class="cover-art" src="../assets/terminal-pixel.png" alt="">
-      <div class="bottom"><span>lucasvidalsilva</span><span>DESLIZE PARA EXPLORAR →</span></div>
-    </section>
-
-    <section class="slide numbers">
-      <div class="top"><span class="brand">{ } lab<span class="accent">.</span>semântica</span><span>02 / 06</span></div>
-      <p class="kicker">O CASO</p><h2>Quanto vendemos<br>em novembro?</h2>
-      <p class="intro">No mesmo dataset de sete pedidos sintéticos, três definições legítimas produzem três valores.</p>
-      <div class="number-list">
-        <div><span class="tag">01 · REGISTRADOS</span><strong>R$ 2.760</strong><p>Valor de pedidos criados no mês.</p></div>
-        <div><span class="tag">02 · CONCLUÍDOS</span><strong>R$ 1.940</strong><p>Valor dos pedidos confirmados no mês.</p></div>
-        <div><span class="tag">03 · LÍQUIDOS</span><strong>R$ 1.740</strong><p>Confirmados, descontadas as devoluções registradas até o corte.</p></div>
-      </div>
-      <p class="callout">A pergunta sozinha não fixa a métrica.</p>
-      <div class="bottom"><span>REFERÊNCIAS CALCULADAS EM DUCKDB</span><span>02 / 06</span></div>
-    </section>
-
-    <section class="slide anatomy">
-      <div class="top"><span class="brand">{ } lab<span class="accent">.</span>semântica</span><span>03 / 06</span></div>
-      <p class="kicker">ONDE A RESPOSTA MUDA</p><h2>A diferença mora<br>na definição.</h2>
-      <div class="axis"><span>01</span><div><h3>Qual data?</h3><p>Criação do pedido, confirmação ou registro do pagamento?</p></div></div>
-      <div class="axis"><span>02</span><div><h3>Qual estado?</h3><p>Pedidos pendentes e cancelados entram na conta?</p></div></div>
-      <div class="axis"><span>03</span><div><h3>Qual corte?</h3><p>Devoluções posteriores alteram o fechamento?</p></div></div>
-      <div class="signal">Uma consulta pode ser sintaticamente correta e semanticamente inadequada.</div>
-      <div class="bottom"><span>PERGUNTA → REGRA → SQL → VALOR</span><span>03 / 06</span></div>
-    </section>
-
-    <section class="slide method">
-      <div class="top"><span class="brand">{ } lab<span class="accent">.</span>semântica</span><span>04 / 06</span></div>
-      <p class="kicker">O DESENHO DO LABORATÓRIO</p><h2>Três contextos.<br>O mesmo catálogo.</h2>
-      <div class="conditions"><div><b>A</b><span>Schema e pergunta</span></div><div><b>B</b><span>A + definições de negócio</span></div><div><b>C</b><span>B + catálogo de métricas executável</span></div></div>
-      <p class="intro">São 18 perguntas principais sobre métricas, tempo e entidades. O oráculo calcula as referências; respostas ambíguas e irrespondíveis têm tratamento explícito.</p>
-      <div class="signal">Este é o desenho do experimento. Ainda não há comparação empírica entre modelos.</div>
-      <div class="bottom"><span>PROTOCOLO V0.3 · EM REVISÃO</span><span>04 / 06</span></div>
-    </section>
-
-    <section class="slide try">
-      <div class="top"><span class="brand">{ } lab<span class="accent">.</span>semântica</span><span>05 / 06</span></div>
-      <p class="kicker">ABRA O REPOSITÓRIO</p><h2>Leia. Execute.<br>Questione.</h2>
-      <p class="intro">O README liga a pergunta ao dataset, à regra e ao SQL. Um exemplo HTML local permite alternar as três definições sem servidor.</p>
-      <div class="mock"><div class="mock-top"><span>EXEMPLO / VENDAS CONCLUÍDAS</span><span>7 PEDIDOS</span></div><div class="mock-title">Qual foi o valor das vendas<br>concluídas em novembro?</div><div class="mock-row"><span>REFERÊNCIA CALCULADA</span><strong>R$ 1.940</strong></div><div class="mock-code">WHERE o.status = 'completed'<br>AND o.confirmed_at &gt;= $start AND o.confirmed_at &lt; $end;</div></div>
-      <p class="signal">O teste automatizado confere que os três valores mostrados no HTML coincidem com o oráculo DuckDB.</p>
-      <div class="bottom"><span>HTML · CSS · PYTHON · DUCKDB</span><span>05 / 06</span></div>
-    </section>
-
-    <section class="slide closing">
-      <div class="top"><span class="brand">{ } lab<span class="accent">.</span>semântica</span><span>06 / 06</span></div>
-      <p class="kicker">O QUE ESTÁ COMPROVADO</p><h2>Uma demo<br><em>auditável.</em></h2>
-      <div class="proof"><span>01</span><p>Dataset determinístico e consultas de referência reproduzíveis.</p></div><div class="proof"><span>02</span><p>Testes, lint, hashes e CI em Windows e Ubuntu.</p></div><div class="proof"><span>03</span><p>18 casos exploráveis, sem métricas de LLM inventadas.</p></div>
-      <div class="close-box"><span>EXPLORE O REPOSITÓRIO</span><strong>github.com/lucasvidalsilva/<br>lab-semantica-dados</strong><small>Abra o README, confira o SQL e reproduza os números.</small></div>
-      <div class="bottom"><span>DADOS SINTÉTICOS · CÓDIGO REVISÁVEL</span><span>06 / 06</span></div>
-    </section>
-  </main>
-  <script>
-    const preview = Number(new URLSearchParams(location.search).get('slide'));
-    if (preview >= 1 && preview <= 6) {
-      document.querySelectorAll('.slide').forEach((slide, index) => {
-        slide.hidden = index !== preview - 1;
-      });
-    }
-  </script>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O SQL está correto. A resposta também?</title><link rel="stylesheet" href="slides.css"></head><body><main>
+<section class="slide cover dark"><header><span>LAB / SEMÂNTICA DE DADOS</span><span>01 — 09</span></header><p class="eyebrow">UM ESTUDO SOBRE INTENÇÃO E DADOS</p><h1>O SQL está<br><i>correto.</i><br>A resposta<br>também<span class="question">?</span></h1><p class="cover-sub">Ambiguidade semântica na interpretação de dados.</p><img class="pixel" src="../site/terminal-pixel.png" alt=""><div class="cover-stamp">✓ QUERY EXECUTADA <span>≠</span> INTENÇÃO CONFIRMADA</div><footer><span>lucasvidalsilva</span><span>DESLIZE →</span></footer></section>
+<section class="slide ledger light"><header><span>01 / A PERGUNTA</span><span>02 — 09</span></header><p class="eyebrow">UMA LOJA FICTÍCIA, SETE PEDIDOS FIXOS</p><h2>“Quanto vendemos<br>em novembro?”</h2><p class="lead">O gestor faz uma pergunta comum. Os registros contam histórias diferentes.</p><div class="ledger-head"><span>PEDIDO · CRIAÇÃO → CONFIRMAÇÃO</span><span>VALOR</span></div>
+<div class="ledger-row"><b>001</b><span>01/11 → 02/11 <small>concluído</small></span><strong>R$ 1.000</strong></div><div class="ledger-row muted"><b>002</b><span>03/11 → — <small>cancelado</small></span><strong>R$ 500</strong></div><div class="ledger-row"><b>003</b><span>04/11 → 05/11 <small>concluído · devolução R$ 200 em 25/11</small></span><strong>R$ 800</strong></div><div class="ledger-row muted"><b>004</b><span>06/11 → — <small>estado desconhecido</small></span><strong>R$ 300</strong></div><div class="ledger-row outside"><b>005</b><span>31/10 → 01/11 <small>concluído · criado em outubro</small></span><strong>R$ 50</strong></div><div class="ledger-row"><b>006</b><span>30/11 → 01/12 <small>concluído em dezembro</small></span><strong>R$ 70</strong></div><div class="ledger-row"><b>007</b><span>11/11 → 12/11 <small>concluído · devolução R$ 40 em 01/12</small></span><strong>R$ 90</strong></div><footer><span>DADOS SINTÉTICOS · CENTAVOS INTEIROS</span><span>02 / 09</span></footer></section>
+<section class="slide three dark"><header><span>02 / O CONTRASTE</span><span>03 — 09</span></header><p class="eyebrow">MESMA BASE, TRÊS DEFINIÇÕES</p><h2>Três respostas<br>possíveis.</h2><div class="sumline amber"><div><span>CRIADOS EM NOVEMBRO · QUALQUER ESTADO</span><strong>R$ 2.760</strong></div><p>001 + 002 + 003 + 004 + 006 + 007</p></div><div class="sumline mint"><div><span>CONFIRMADOS EM NOVEMBRO · CONCLUÍDOS</span><strong>R$ 1.940</strong></div><p>001 + 003 + <em>005</em> + 007</p></div><div class="sumline lime"><div><span>CONCLUÍDOS − DEVOLUÇÕES ATÉ 30/11</span><strong>R$ 1.740</strong></div><p>R$ 1.940 − <em>REF003 · R$ 200</em></p></div><div class="bracket">005 entra por confirmação. 006 sai. A devolução de 007 fica fora do corte.</div><p class="final-question">Qual desses números responde ao gestor?</p><footer><span>PEDIDOS REGISTRADOS NÃO SÃO RECEITA</span><span>03 / 09</span></footer></section>
+<section class="slide flow light"><header><span>03 / A LACUNA</span><span>04 — 09</span></header><p class="eyebrow">ONDE A RESPOSTA MUDA</p><h2>A divergência vem<br>antes do SQL.</h2><div class="flow-diagram"><span>INTENÇÃO</span><b>↓</b><span>“QUANTO VENDEMOS?”</span><b>↓</b><span class="hinge">INTERPRETAÇÃO<small>qual data? qual estado? qual corte?</small></span><b>↓</b><span>REGRA DE NEGÓCIO → SQL → RESULTADO</span></div><div class="definition"><b>Ambiguidade semântica</b><p>A mesma pergunta admite leituras de negócio diferentes. Cada leitura pode produzir uma consulta válida, mas a pergunta não informa qual delas expressa a intenção de quem a fez.</p></div><footer><span>EXECUÇÃO CORRETA ≠ ADEQUAÇÃO DA RESPOSTA</span><span>04 / 09</span></footer></section>
+<section class="slide history dark"><header><span>04 / PERSPECTIVA HISTÓRICA</span><span>05 — 09</span></header><p class="eyebrow">1979 · MODELAGEM DE DADOS</p><div class="history-year">19<span>79</span></div><h2>Significado também<br>é problema de<br>modelagem.</h2><div class="paper"><span>EDGAR F. CODD / ACM TODS</span><strong>Extending the Database Relational Model to Capture More Meaning</strong><small>Vol. 4, n. 4 · 1979</small></div><p class="history-note">Codd investigou como representar mais significado no modelo relacional. O nosso caso pergunta como uma intenção de negócio vira uma definição consultável. São questões relacionadas, em contextos diferentes.</p><p class="citation">FONTE: doi.org/10.1145/320107.320109</p><footer><span>DA ESTRUTURA DOS DADOS À INTERPRETAÇÃO</span><span>05 / 09</span></footer></section>
+<section class="slide ai light"><header><span>05 / LINGUAGEM NATURAL</span><span>06 — 09</span></header><p class="eyebrow">QUANDO O MODELO ESCREVE A CONSULTA</p><h2>SQL executável.<br>Intenção incerta.</h2><div class="fork"><div class="prompt-bubble">“Quanto vendemos em novembro?”</div><div class="fork-lines"><span>↙</span><span>↘</span></div><div class="fork-results"><div><b>SQL A</b><p>Data de criação<br>qualquer estado</p></div><div><b>SQL B</b><p>Data de confirmação<br>concluídos</p></div></div></div><div class="study"><b>AmbiQT · EMNLP 2023</b><p>Mais de 3 mil casos de perguntas ambíguas, cada uma com duas traduções SQL plausíveis. Produzir SQL válido, por si só, não resolve qual interpretação o usuário queria.</p></div><p class="citation">FONTE: aclanthology.org/2023.emnlp-main.436/</p><footer><span>UMA PERGUNTA PODE EXIGIR ESCLARECIMENTO</span><span>06 / 09</span></footer></section>
+<section class="slide engineering dark"><header><span>06 / O TRABALHO DE ENGENHARIA</span><span>07 — 09</span></header><p class="eyebrow">FAZER A REGRA FICAR VISÍVEL</p><h2>O contexto precisa<br>acompanhar o dado.</h2><div class="engineering-list"><div><b>01</b><span>Definir a métrica</span><small>“Vendas concluídas” inclui quais estados?</small></div><div><b>02</b><span>Fixar o tempo</span><small>Criação, confirmação, pagamento ou corte?</small></div><div><b>03</b><span>Nomear as entidades</span><small>Cliente habilitado ou comprador recente?</small></div><div><b>04</b><span>Checar a resposta</span><small>SQL, registros incluídos e dados disponíveis.</small></div></div><p class="engineering-note">Glossários, modelos semânticos e métricas governadas ajudam a tornar regras explícitas. Quando a intenção continua aberta, a saída é perguntar ou apresentar alternativas.</p><footer><span>DEFINIÇÃO → CONSULTA → EVIDÊNCIA</span><span>07 / 09</span></footer></section>
+<section class="slide findings light"><header><span>07 / INVESTIGAÇÃO PRÓPRIA</span><span>08 — 09</span></header><p class="eyebrow">LAB SEMÂNTICA DE DADOS</p><h2>O que a base<br>mostrou.</h2><div class="findings-grid"><div><span>DATAS</span><strong>R$ 1.940<br>↔ R$ 1.960</strong><p>Confirmados no mês ou criados no mês e concluídos até 15/12.</p></div><div><span>DEVOLUÇÕES</span><strong>R$ 1.740<br>↔ R$ 1.700</strong><p>O corte em 30/11 ou 14/12 muda o líquido.</p></div><div><span>CLIENTES</span><strong>2 ↔ 3</strong><p>Habilitados no cadastro ou compradores com conclusão em novembro.</p></div><div><span>DADO AUSENTE</span><strong>?</strong><p>Sem custos, não há lucro líquido calculável.</p></div></div><p class="findings-note">Sete pedidos fixos. Cálculos por linhas conferidos contra SQL DuckDB. Dezoito perguntas catalogadas. Ainda sem resultado empírico de LLM.</p><footer><span>INVESTIGAÇÃO DETERMINÍSTICA · REPRODUZÍVEL</span><span>08 / 09</span></footer></section>
+<section class="slide ending dark"><header><span>08 / CONCLUSÃO</span><span>09 — 09</span></header><p class="eyebrow">A PERGUNTA QUE VEM ANTES DA QUERY</p><h2>Antes de calcular<br>uma métrica,<br>precisamos saber<br><i>o que ela significa.</i></h2><div class="ending-rule"><span>PERGUNTA</span><span>→</span><span>DEFINIÇÃO</span><span>→</span><span>EVIDÊNCIA</span></div><p>Explore os sete pedidos, troque as definições e veja quais registros mudam o resultado.</p><div class="url">github.com/lucasvidalsilva/<br><b>lab-semantica-dados</b></div><footer><span>LAB SEMÂNTICA DE DADOS · LUCAS VIDAL</span><span>09 / 09</span></footer></section>
+</main><script>const n=Number(new URLSearchParams(location.search).get('slide'));if(n>=1&&n<=9)document.querySelectorAll('.slide').forEach((s,i)=>s.hidden=i!==n-1);</script></body></html>

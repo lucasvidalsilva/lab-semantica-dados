@@ -1,4 +1,10 @@
-﻿# Arquitetura e fronteiras
+# Arquitetura e fronteiras
+
+## Investiga??o conclu?da
+
+O caminho principal ? local e determin?stico: [sete pedidos fixos](../lab_semantica/data.py) s?o calculados por linhas em [findings.py](../lab_semantica/findings.py) e conferidos contra [SQL DuckDB](../lab_semantica/oracle/). A gera??o falha se os valores divergem. O mesmo processo exporta [data.json](../site/data.json) e `data.js`, consumidos pela [demonstra??o est?tica](../site/index.html). O arquivo JavaScript permite abrir a p?gina diretamente no navegador, sem servidor; ambos os artefatos s?o gerados, n?o editados manualmente. [Resultados e limites](08-resultados.md) separam esta evid?ncia da futura compara??o com LLM.
+
+## Extens?o experimental A/B/C
 
 O laboratório separa quatro responsabilidades: [dataset sintético](../lab_semantica/data.py), [SQL de referência](../lab_semantica/oracle/), [catálogo de perguntas](../experiments/catalogue.json) e [avaliação](../lab_semantica/evaluation.py). O [compilador](../lab_semantica/compiler.py) implementa apenas as métricas conhecidas da condição C; não escreve nem altera o oráculo.
 

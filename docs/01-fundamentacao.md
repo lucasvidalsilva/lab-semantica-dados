@@ -14,12 +14,6 @@ AmbiQT (2023) oferece mais de 3 mil casos de perguntas com duas traduções SQL 
 
 PRACTIQ (2025) trata perguntas ambíguas e irrespondíveis em situações conversacionais, incluindo esclarecimentos e respostas úteis que consideram alternativas [R03]. Adotamos três ações explícitas: responder, esclarecer e declarar insuficiência; acrescentamos alternativas estruturadas como uma quarta opção.
 
-CLARITY (2026) amplia a investigação para ambiguidades multifacetadas e comportamentos variados em interações [R04]. TIDE-Bench (2026) explora esclarecimentos encadeados e mudanças de intenção [R05]. São referências para evolução; o MVP não pretende reproduzir esses benchmarks.
-
-O benchmark da dbt Labs de 2026 compara Text-to-SQL e camada semântica em condições específicas [R06]. É evidência industrial relevante, mas a autoria ligada à tecnologia exige cautela na extrapolação. Não adotaremos seus percentuais como resultados esperados.
-
-VET (2026) investiga rastros verificáveis de execução para tornar a geração de SQL mais inspecionável [R07]. Inspirará o registro de evidências, sem replicar seu algoritmo. Estudos empresariais recentes de recuperação de schema e conhecimento [R08] motivam a separação entre estrutura e contexto; não justificam introduzir RAG no MVP.
-
 ## 3. Modelo conceitual do laboratório
 
 Intenção → pergunta → interpretação → plano computacional → execução → resposta.

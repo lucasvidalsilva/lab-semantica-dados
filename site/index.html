@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b120e">
+  <meta name="description" content="Explore sete pedidos sintéticos e descubra por que três consultas corretas respondem a três definições diferentes de vendas.">
+  <title>O SQL rodou. A resposta está certa? · Lab Semântica de Dados</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#inicio"><span aria-hidden="true">{ }</span> lab.semântica</a>
+      <nav aria-label="Navegação principal"><a href="#laboratorio">O caso</a><a href="#perguntas">18 perguntas</a><a href="#metodo">Método</a><a href="https://github.com/lucasvidalsilva/lab-semantica-dados">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="lamp" aria-hidden="true"></span> INVESTIGAÇÃO APLICADA / DADOS SINTÉTICOS</p>
+          <h1>O SQL rodou.<br><em>A resposta está certa?</em></h1>
+          <p class="lead">Um gestor pergunta: <strong>“Quanto vendemos em novembro?”</strong> A consulta executa, mas a pergunta não diz qual definição de venda usar. Siga os sete pedidos para ver onde o significado muda.</p>
+          <div class="hero-actions"><a class="button primary" href="#laboratorio">Explorar os pedidos <span aria-hidden="true">↘</span></a><a class="button subtle" href="#perguntas">Ver outros casos</a></div>
+          <p class="hero-foot">Referências calculadas sobre dados fictícios. Nenhum desempenho de LLM é alegado.</p>
+        </div>
+        <img class="hero-art" src="terminal-pixel.png" alt="Ilustração original em pixel art de um terminal com três barras que representam definições distintas">
+      </div>
+      <div class="hero-strip wrap"><span>01 / PERGUNTA</span><span>02 / DEFINIÇÃO</span><span>03 / REGISTROS</span><span>04 / RESULTADO</span></div>
+    </section>
+
+    <section class="section paper" id="laboratorio">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow dark">O EXPERIMENTO, EM SETE PEDIDOS</p><h2>A mesma pergunta.<br>Três leituras.</h2></div><p>Escolha uma definição. Os registros iluminados entram no cálculo; os apagados ficam fora. As devoluções aparecem separadamente.</p></div>
+        <div class="metric-switch" id="metric-switch" role="group" aria-label="Definição de vendas"><p class="loading">Carregando cálculos…</p></div>
+        <div class="metric-explanation">
+          <div class="metric-result"><p class="small-label">RESULTADO DA DEFINIÇÃO SELECIONADA</p><strong id="selected-value">—</strong><p id="selected-rule"></p></div>
+          <div class="equation"><p class="small-label">COMO O NÚMERO FOI FORMADO</p><div id="equation-values"></div><p id="refund-note"></p></div>
+        </div>
+        <div class="ledger-head"><div><p class="eyebrow dark">OS REGISTROS</p><h3>Quem entrou na conta?</h3></div><p id="ledger-summary" aria-live="polite"></p></div>
+        <div class="order-grid" id="order-grid" aria-live="polite"></div>
+        <div class="reading-note"><span class="note-icon" aria-hidden="true">!</span><p id="reading-note">A regra escolhida muda a população antes de mudar o número.</p></div>
+        <details class="sql-drawer"><summary>Inspecionar o SQL de referência <span aria-hidden="true">↗</span></summary><p>Consulta real executada no DuckDB, com datas vinculadas por parâmetros.</p><pre><code id="main-sql"></code></pre></details>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="virada">
+      <div class="wrap insight-layout"><div><p class="eyebrow">A VIRADA</p><h2>Não é um erro<br>de soma.</h2></div><div class="insight-copy"><p>O pedido <b>005</b> nasceu em outubro e foi confirmado em novembro. O <b>006</b> nasceu em novembro e só foi confirmado em dezembro. Os dois trocam de lugar quando a data da métrica muda.</p><p>Uma consulta pode calcular exatamente o que foi programado e, ainda assim, não refletir o que o gestor pretendia saber.</p><div class="mini-flow"><span>intenção</span><i>→</i><span>definição</span><i>→</i><span>SQL</span><i>→</i><span>resultado</span></div></div></div>
+    </section>
+
+    <section class="section paper questions" id="perguntas">
+      <div class="wrap"><div class="section-heading"><div><p class="eyebrow dark">ALÉM DAS VENDAS</p><h2>18 perguntas.<br>Quatro situações.</h2></div><p>Tempo, entidade e dados ausentes também mudam o que é possível responder. Escolha um caso para ver suas leituras, registros e referência.</p></div>
+        <div class="case-layout"><div class="case-nav"><div class="case-filters" id="case-filters" role="group" aria-label="Filtrar perguntas"></div><div class="case-list" id="case-list"></div></div><article class="case-detail" id="case-detail" aria-live="polite"><p class="loading">Carregando catálogo…</p></article></div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="metodo"><div class="wrap"><p class="eyebrow">O QUE ESTE LABORATÓRIO PROVA</p><h2>Uma definição é parte do cálculo.</h2><div class="method-grid"><div><span class="method-no">01</span><h3>Dados verificáveis</h3><p>Os sete pedidos, pagamentos e devoluções vêm de um gerador determinístico. Uma segunda conta, feita linha a linha em Python, é comparada ao SQL de referência.</p></div><div><span class="method-no">02</span><h3>Ambiguidade explícita</h3><p>O catálogo distingue perguntas determinadas, ambíguas, dependentes de regra e irrespondíveis. Sem custos, entrega ou histórico, algumas respostas não existem nos dados.</p></div><div><span class="method-no">03</span><h3>Extensão com IA</h3><p>O desenho A/B/C está documentado, mas ainda não houve comparação principal com modelos. Este site apresenta resultados determinísticos, não acurácia de LLM.</p></div></div><div class="method-links"><a href="https://github.com/lucasvidalsilva/lab-semantica-dados/blob/main/docs/08-resultados.md">Ler os resultados completos ↗</a><a href="https://github.com/lucasvidalsilva/lab-semantica-dados/blob/main/docs/02-metodologia.md">Ver a metodologia ↗</a><a href="https://github.com/lucasvidalsilva/lab-semantica-dados/blob/main/docs/referencias.md">Fontes e referências ↗</a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>{ } lab.semântica</span><p>Investigação de Lucas Vidal Silva · dados inteiramente sintéticos · <span id="data-hash">hash do dataset carregando</span></p></div></footer>
+</body>
+</html>

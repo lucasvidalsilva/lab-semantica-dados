@@ -1,4 +1,4 @@
-﻿# Reprodução
+# Reprodução
 
 ## Ambiente
 
@@ -39,3 +39,9 @@ Para exercitar o percurso completo sem modelo, rode `uv run --locked python -m l
 ## Alcance da evidência
 
 Testes, fixtures e CI verificam a implementação e a reprodução. R1 revisou conceitualmente as 18 perguntas e pediu três reescritas; a [revisão](revisao-catalogo.md) não conferiu o SQL. O protocolo v0.3 ainda não foi congelado e não houve coleta comparativa A/B/C. A definição de adequação e os denominadores de uma eventual coleta estão em [avaliação](04-avaliacao.md).
+
+## Verifica??o desta entrega
+
+Em 04/12/2026, no Windows com Python 3.12.15: `uv sync --locked` concluiu; `uv run --locked ruff check .` e `uv run --locked ruff format --check .` passaram. A su?te comum passou com **98 testes e 14 pulados**. Com `LAB_DOCKER_EXE` apontando para o Docker Desktop local, a su?te completa passou com **112 testes**, inclusive os 14 de isolamento. O `pytest` recebeu `-p no:cacheprovider --basetemp .cache/pytest-all-20261204` porque o TEMP global do sistema n?o era grav?vel nesta sess?o; isso n?o alterou o c?digo nem asser??es.
+
+A demo foi aberta via `file://` em navegador desktop e em largura m?vel efetiva de 500 px; a sele??o da m?trica l?quida e do caso TIME-04 apareceu com R$ 1.740 e R$ 1.960, respectivamente. Os nove PNGs t?m 1080 ? 1350 px. O PDF foi renderizado novamente e inspecionado: nove p?ginas de 810 ? 1013 pt (propor??o 4:5 arredondada pelo navegador), sem corte ou sobreposi??o ap?s a corre??o do rodap? da p?gina 2. `node --check` passou para os dois JavaScripts da demo.
