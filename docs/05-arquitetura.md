@@ -1,23 +1,21 @@
-# 05 — Arquitetura, reprodução e segurança
+﻿# Arquitetura e fronteiras
 
-## Fronteiras mínimas
+O laboratório separa quatro responsabilidades: [dataset sintético](../lab_semantica/data.py), [SQL de referência](../lab_semantica/oracle/), [catálogo de perguntas](../experiments/catalogue.json) e [avaliação](../lab_semantica/evaluation.py). O [compilador](../lab_semantica/compiler.py) implementa apenas as métricas conhecidas da condição C; não escreve nem altera o oráculo.
 
-Dataset/oráculo → catálogo de perguntas → runner → estratégia/model adapter → validação de saída → executor isolado ou compilador de métricas → avaliação → relatório. Interface futura lê artefatos publicados; não recebe SQL arbitrário nem chama APIs de modelos.
+```text
+pergunta + contexto A/B/C → resposta estruturada → plano/SQL → execução → checagem → registro
+                                         ↑                  ↑
+                                      contrato       oráculo independente
+```
 
-Python 3.12.15 + uv, DuckDB, pytest e Ruff foram validados na fase 1; versões resolvidas em uv.lock, gerado pela ferramenta [R10]. JSON canônico para snapshots e manifestos locais. YAML para especificações humanas, contratos de saída validados e JSONL para eventos permanecem opções de fases futuras. Parquet somente se necessário. Sem banco remoto, orquestrador, serviço de filas ou framework de agentes no MVP.
+A recebe schema e pergunta. B acrescenta definições de negócio. C dispõe das mesmas definições e de um catálogo executável de sete métricas. Essa comparação é um desenho experimental, ainda sem resultados de LLM. Respostas fixas em [scripted-responses.json](../experiments/scripted-responses.json) exercitam o motor e são identificadas como simulação.
 
-A condição C usa um catálogo pequeno de métricas com IDs, grão, filtros, dimensões permitidas e parâmetros temporais tipados. O compilador recebe somente IDs e valores validados, utiliza templates controlados com parâmetros vinculados, sem interpolação de fragmentos fornecidos pelo modelo. O catálogo e o oráculo têm responsabilidades distintas. Avaliar dbt/MetricFlow em ADR somente se houver benefício concreto.
+## SQL fornecido externamente
 
-## SQL não confiável
+SQL é entrada não confiável. No ensaio padrão, A/B ficam bloqueadas. A execução opcional exige Docker: o [executor](../lab_semantica/isolated.py) envia a consulta para o [worker](../sandbox/worker.py) em um contêiner descartável, sem rede, com banco sintético montado em leitura e limites de recursos. O worker aceita apenas consultas e um formato de resultado restritos. A análise de SQL complementa o isolamento; não é uma garantia absoluta. O [compilador C](../lab_semantica/compiler.py) usa templates controlados e parâmetros vinculados.
 
-DuckDB documenta que SQL arbitrário pode acessar recursos além de tabelas; modo read-only não é sandbox [R09]. Tratar AST allowlist de SELECT/CTE, uma instrução, proibição de funções externas, extensões, ATTACH, COPY, PRAGMA e escrita como defesa adicional, não fronteira suficiente. Não usar regex como único filtro. Validar identificadores contra schema autorizado. Configurar bloqueio de acesso externo e extensões quando suportado e verificar com testes.
+## Rastreabilidade
 
-Executar em processo/container descartável com usuário sem privilégios, rede desabilitada, filesystem mínimo sem segredos, dataset somente leitura, limites de memória/CPU/tempo/saída, sem mounts do host além dos artefatos indispensáveis e sem socket Docker. Revisar opções reais do runtime. Se o isolamento não puder ser garantido, não executar SQL gerado; permitir somente consultas de referência confiáveis e planos compilados controlados. Testes negativos de leitura externa, escrita, carga de extensão e consumo excessivo em ambiente isolado. Não prometer segurança absoluta.
+A geração grava snapshot, referências, versão, configuração e SHA-256. O ensaio registra respostas observáveis, consultas tentadas, resultados, erros e classificações. A checagem automática preserva `pending_review` quando a explicação exige julgamento humano. Não transforma número correto em adequação semântica por suposição.
 
-## Reprodução e CI
-
-Fixar runtime e dependências, modelo e versão quando disponíveis, snapshot dos dados, seed, timezone, prompts, configuração, catálogo e protocolo. APIs podem não oferecer determinismo nem snapshots permanentes; reprodução exata de respostas externas não é garantida. Reexecução de avaliação a partir de registros congelados deve ser determinística. CI executa testes sem credenciais, adapters falsos claramente rotulados, lint e validação de schemas. GitHub Actions com menor privilégio e referências a commits completos verificadas [R11].
-
-## Distribuição dos artefatos
-
-Resultados imutáveis por run_id com manifesto e hashes; scripts de relatório consomem resultados, não números digitados à mão. Logs brutos podem conter dados inesperados: revisar antes de publicar. Interface estática após evidências reais, com referência para run e protocolo. Publicação no LinkedIn permanece em standby.
+A CI em [checks.yml](../.github/workflows/checks.yml) usa dependências bloqueadas, testes, Ruff e ensaio offline em Windows e Ubuntu, sem credenciais de modelo. Os comandos estão em [reprodução](06-reproducao.md). As limitações e métricas propostas estão em [avaliação](04-avaliacao.md).

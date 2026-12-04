@@ -4,7 +4,7 @@ O motor permite verificar o percurso entre pergunta, contexto, resposta estrutur
 
 ## Perguntas principais
 
-O mantenedor autorizou reduzir o catálogo para preservar perguntas naturais e evitar uma meta artificial de quantidade. O rascunho v0.3 contém 18 itens principais e seis pilotos separados em [catalogue.json](../experiments/catalogue.json). R1 revisou a naturalidade e as referências conceituais dos 18 itens; o SQL do oráculo ainda requer conferência independente. Não há sorteio das perguntas ou seleção baseada em resultados de modelos. Os conceitos se relacionam: não são 18 domínios independentes.
+O catálogo foi reduzido para preservar perguntas naturais e evitar preenchimento com paráfrases. O rascunho v0.3 contém 18 itens principais e seis pilotos separados em [catalogue.json](../experiments/catalogue.json). R1 revisou a naturalidade e as referências conceituais dos 18 itens; o SQL do oráculo ainda requer conferência independente. Não há sorteio das perguntas ou seleção baseada em resultados de modelos. Os conceitos se relacionam: não são 18 domínios independentes.
 
 | ID | Pergunta | Estado |
 |---|---|---|
@@ -70,10 +70,8 @@ Saídas: snapshot do dataset, `events.jsonl`, `summary.json`, `manifest.json` e 
 
 Manifestos registram hashes do dataset, catálogo, roteiro, código, schema, SQLs, protocolo, contrato e configuração. Horários e latência são reais e variam entre execuções; o ledger não precisa ser idêntico em bytes. Fontes, dados e decisões continuam auditáveis. Os registros brutos permanecem locais em `artifacts/` e devem ser revisados antes de qualquer publicação.
 
-## CI e próximos gates
+## Estado atual
 
-O workflow em `.github/workflows/checks.yml` contém testes offline após instalação, lint, formatação e ensaio roteirizado. Não usa credenciais de provedores, não publica artefatos e limita permissões a leitura de conteúdo. A [primeira execução no GitHub](https://github.com/lucasvidalsilva/lab-semantica-dados/actions/runs/47006766512) passou em Linux e Windows. Ela registrou um aviso de depreciação do Node 20; as ações foram então atualizadas para commits completos verificados na API oficial do GitHub: [checkout v5](https://api.github.com/repos/actions/checkout/git/ref/tags/v5) e [setup-uv v7](https://api.github.com/repos/astral-sh/setup-uv/git/ref/tags/v7), ambos com Node 24. A [execução atualizada](https://github.com/lucasvidalsilva/lab-semantica-dados/actions/runs/47007036851) passou em Linux e Windows.
+A [CI](https://github.com/lucasvidalsilva/lab-semantica-dados/actions) executa instalação bloqueada, testes, Ruff e ensaio offline em Ubuntu e Windows. O procedimento está em [reprodução](06-reproducao.md). Respostas do ensaio são simuladas; não há coleta comparativa com modelo nem taxa de adequação de LLM.
 
-Antes de uma eventual coleta comparativa: revisar fontes integrais, perguntas e rubricas; implementar adjudicação; concluir revisão do isolamento; validar piloto local e congelar protocolo/dataset/configuração. O orçamento de provedor aprovado é zero. Um modelo local foi instalado e sondado, sem coleta principal. A página estática local exibe apenas referências do dataset sintético, não resultados empíricos comparativos de LLM.
-
-O modelo local candidato é `qwen3:4b-instruct-2507-q4_K_M`: o [registro oficial do Ollama](https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M) informa quantização Q4_K_M e arquivo de aproximadamente 2,5 GB; o [model card oficial da Qwen](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) informa licença Apache 2.0. Ollama e pesos foram instalados após autorização do mantenedor. Uma sondagem técnica falhou no contrato de resposta; detalhes estão em [VALIDATION.md](../planning/VALIDATION.md). Isso não estabelece desempenho em português neste laboratório.
+Antes de uma coleta, o SQL do oráculo precisa de conferência independente, o protocolo v0.3 precisa ser congelado e a adjudicação humana e o isolamento devem ser revisados. O [parecer conceitual R1](revisao-catalogo.md) não substitui essas etapas.

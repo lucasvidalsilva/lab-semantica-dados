@@ -15,6 +15,5 @@ Consulta inicial: 02/12/2026. URLs bibliográficas e resumos verificados na pesq
 | R09 | DuckDB. [Security](https://duckdb.org/security). | Isolamento de SQL não confiável. |
 | R10 | Astral. [Locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/). | Ambiente reproduzível. |
 | R11 | GitHub. [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use). | CI com menor privilégio e SHA completo. |
-| R12 | [AGENTS.md](https://github.com/agentsmd/agents.md). | Convenção de instruções para agentes de código. |
 
 Para cada leitura integral, registrar autores conforme página oficial, método, dados, métricas, principais resultados, limitações, aplicabilidade e licença; não copiar textos extensos. Usar citações primárias ao publicar. Se um link ou atribuição não for verificável, sinalizar e corrigir antes de publicar.
