@@ -10,6 +10,8 @@ O carrossel conta o caso e conecta a discussão à modelagem de dados e à pesqu
 
 Antes de calcular uma métrica, precisamos saber o que ela significa.
 
-Explore o estudo: https://github.com/lucasvidalsilva/lab-semantica-dados
+Explore os pedidos na demonstração: https://lucasvidalsilva.github.io/lab-semantica-dados/
+
+Código, consultas e metodologia: https://github.com/lucasvidalsilva/lab-semantica-dados
 
 #EngenhariaDeDados #SQL #AnalyticsEngineering

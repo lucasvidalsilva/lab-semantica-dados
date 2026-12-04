@@ -1,24 +1,20 @@
-# 01 — Fundamentação conceitual
+# Fundamentação conceitual
 
-## 1. Delimitação
+## Delimitação
 
-Uma pergunta em linguagem natural é uma expressão de uma intenção, não a especificação completa de uma operação analítica. Para responder, é preciso associar termos a entidades, métricas, filtros, períodos e unidades. Chamamos de **ambiguidade semântica na interpretação de dados** a existência de mais de uma interpretação materialmente distinta e plausível para uma expressão no contexto disponível. A expressão é descritiva, não o nome de um teorema ou uma descoberta original.
+Uma pergunta em linguagem natural expressa uma intenção, não uma operação analítica completa. Para respondê-la, é preciso associar termos a entidades, métricas, filtros, períodos e unidades. Chamamos **ambiguidade semântica na interpretação de dados** a existência de mais de uma leitura materialmente distinta e plausível no contexto disponível. É uma descrição do fenômeno, não um teorema ou descoberta original.
 
-Distinguimos ambiguidade de erro de sintaxe, dado incompleto e impossibilidade de resposta. Podem coexistir, mas não são equivalentes. Uma definição institucional explícita pode resolver uma ambiguidade; um dado ausente pode continuar desconhecido mesmo com uma definição perfeita.
+Ambiguidade difere de erro de sintaxe e de dado ausente. Uma regra institucional explícita pode resolver a primeira; não pode criar custos ou datas de entrega que o dataset não contém.
 
-## 2. Antecedentes
+## Antecedentes
 
-Codd (1979) investigou extensões ao modelo relacional para incorporar significado [R01]. É antecedente histórico de modelagem semântica, não uma investigação de LLMs. O trabalho reforça a importância de representar o domínio, além de armazenar valores.
+Codd (1979) investigou como representar mais significado no modelo relacional [R01]. É antecedente de modelagem semântica, não uma investigação de LLMs ou Text-to-SQL.
 
-AmbiQT (2023) oferece mais de 3 mil casos de perguntas com duas traduções SQL plausíveis devido a ambiguidades lexicais ou estruturais [R02]. Isso justifica representar alternativas em vez de impor uma consulta única a toda pergunta.
+AmbiQT (2023) reúne mais de 3 mil perguntas ambíguas, cada uma com duas traduções SQL plausíveis [R02]. PRACTIQ (2025) inclui perguntas ambíguas e irrespondíveis em situações conversacionais [R03]. Essas fontes motivam distinguir resposta, esclarecimento, alternativas e insuficiência. Não fornecem resultados sobre o desempenho de modelos neste laboratório.
 
-PRACTIQ (2025) trata perguntas ambíguas e irrespondíveis em situações conversacionais, incluindo esclarecimentos e respostas úteis que consideram alternativas [R03]. Adotamos três ações explícitas: responder, esclarecer e declarar insuficiência; acrescentamos alternativas estruturadas como uma quarta opção.
+## Modelo conceitual
 
-## 3. Modelo conceitual do laboratório
-
-Intenção → pergunta → interpretação → plano computacional → execução → resposta.
-
-A avaliação distingue cinco aspectos, propostos aqui como organização prática (não framework acadêmico validado):
+Intenção → pergunta → interpretação → regra de negócio → SQL → resultado → resposta.
 
 | Aspecto | Questão |
 |---|---|
@@ -26,23 +22,19 @@ A avaliação distingue cinco aspectos, propostos aqui como organização práti
 | Execução | O cálculo termina dentro das restrições? |
 | Integridade | Os dados satisfazem as condições assumidas? |
 | Semântica | A operação corresponde à definição pretendida? |
-| Pragmática | A ação ou resposta atende à necessidade do usuário? |
+| Pragmática | A resposta atende à necessidade do usuário? |
 
-Um resultado numérico coincidente não prova equivalência semântica. Dois SQLs diferentes podem implementar a mesma definição; uma mesma consulta pode produzir resultados corretos por coincidência em dados pouco discriminantes. Por isso combinamos referência numérica, identificação da métrica e fixtures contrastivas.
+Um resultado numérico coincidente não prova equivalência semântica. Dois SQLs distintos podem implementar a mesma definição; uma consulta inadequada pode acertar por coincidência. Por isso combinamos referência numérica, identificação da métrica e casos contrastivos.
 
-## 4. Taxonomia operacional
+## Taxonomia aplicada
 
-- Métrica: receita bruta, vendas concluídas ou valor líquido.
-- Tempo: registro do pedido, confirmação, recebimento ou devolução.
-- Entidade: cliente cadastrado habilitado ou cliente com compra recente.
-- Granularidade: pedido, item, pagamento ou cliente.
-- Conhecimento incompleto: status NULL não significa automaticamente não cancelado.
-- Irrespondibilidade: lucro líquido sem dados suficientes sobre custos e despesas.
+- **Métrica:** pedidos registrados, vendas concluídas ou vendas líquidas.
+- **Tempo:** criação, confirmação, pagamento ou corte de devolução.
+- **Entidade:** cliente habilitado no cadastro ou comprador recente.
+- **Grão:** pedido, item, pagamento ou cliente.
+- **Conhecimento incompleto:** status NULL não significa cancelado nem concluído.
+- **Irrespondibilidade:** lucro líquido sem custos e despesas.
 
-As três primeiras categorias são candidatas ao MVP. As demais entram como casos de controle ou backlog, não novos experimentos obrigatórios.
+O [resultado determinístico](08-resultados.md) cobre esses contrastes no comércio sintético. A [comparação A/B/C com LLM](02-metodologia.md) permanece uma extensão experimental sem coleta principal. Não há alegação de originalidade científica nem revisão sistemática da literatura.
 
-## 5. Contribuição pretendida
-
-Um conjunto original, pequeno e auditável de exemplos em português, contextualizado em um domínio comercial sintético, com intervenção explícita sobre a representação do significado e avaliação reproduzível. Originalidade científica não estabelecida. Não se trata de revisão sistemática da literatura; fontes foram verificadas inicialmente por páginas bibliográficas e resumos, e a leitura integral fica como gate anterior ao congelamento.
-
-Consulte [referências](referencias.md).
+Consulte as [fontes primárias](referencias.md).

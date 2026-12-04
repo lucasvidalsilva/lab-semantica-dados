@@ -36,6 +36,12 @@ O erro semântico pode ocorrer antes da execução: uma consulta válida impleme
 
 O dataset é pequeno, autoral e sintético; não representa uma empresa. A revisão R1 cobriu naturalidade e coerência conceitual das 18 perguntas, não os SQLs. A conferência independente do oráculo, adjudicação humana e congelamento do protocolo permanecem exigências para uma eventual coleta A/B/C. B e C mudam representação e mecanismo ao mesmo tempo; essa comparação futura não isolaria o efeito do formato. Respostas roteirizadas verificam apenas engenharia.
 
+## Viabilidade da extensão com LLM
+
+Em 04/12/2026, `ollama list` mostrou `qwen3:4b-instruct-2507-q4_K_M` instalado localmente (2,5 GB). O daemon Docker respondeu com versão 29.10.1 e os 14 testes opcionais de SQL isolado passaram. Há, portanto, recursos locais para um ensaio sem provedor pago.
+
+**A coleta principal não foi executada:** o oráculo ainda exige conferência independente por pessoa de dados, a adjudicação humana não foi operacionalizada e o protocolo v0.3 permanece rascunho. Rodar A/B/C agora e divulgar percentuais confundiria teste de infraestrutura com evidência científica. A [rubrica](04-avaliacao.md) também observa que número coincidente não basta para adequação semântica.
+
 ## Reprodução
 
 ```sh

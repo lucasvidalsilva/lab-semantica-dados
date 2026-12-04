@@ -36,4 +36,4 @@ Inteiros e centavos exatos; decimais com escala definida; timestamps normalizado
 
 ## Evidência mínima de uma execução
 
-run_id, question_id, condition_id, repetition, model_id, provider, prompt_hash, dataset_hash, protocol_version, commit, timestamps, config, resposta estruturada, SQL efetivamente executado, resultado normalizado, status, erro, tokens, custo e julgamento. Não registrar credenciais nem dados de ambiente. Separar tentativa de execução lógica para não duplicar denominadores. Artefatos públicos passam por revisão de segredos; conservar falhas. Nenhuma métrica publicada nesta fase.
+run_id, question_id, condition_id, repetition, model_id, provider, prompt_hash, dataset_hash, protocol_version, commit, timestamps, config, resposta estruturada, SQL efetivamente executado, resultado normalizado, status, erro, tokens, custo e julgamento. Não registrar credenciais nem dados de ambiente. Separar tentativa de execução lógica para não duplicar denominadores. Artefatos públicos passam por revisão de segredos; conservar falhas. Nenhuma métrica de desempenho de LLM foi publicada.
