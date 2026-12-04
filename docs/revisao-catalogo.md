@@ -1,6 +1,6 @@
 # Parecer independente do catálogo — primeira rodada concluída
 
-Revisor: R1 (identificador escolhido na conversa; informou não ter participado da criação das perguntas). Data: 03/12/2026. Protocolo examinado: rascunho v0.2. Este registro transcreve decisões comunicadas pelo revisor. A primeira rodada cobriu a naturalidade das perguntas e a coerência conceitual das referências; **não** constitui conferência independente do SQL do oráculo nem congelamento do protocolo. Nenhuma referência foi alterada para acomodar um modelo.
+Revisor: R1 (informou não ter participado da criação das perguntas). Data: 03/12/2026. Protocolo examinado: rascunho v0.2. A primeira rodada cobriu a naturalidade das perguntas e a coerência conceitual das referências; **não** constitui conferência independente do SQL do oráculo nem congelamento do protocolo. Nenhuma referência foi alterada para acomodar um modelo.
 
 | ID | Parecer de R1 | Observação e encaminhamento |
 |---|---|---|

@@ -31,7 +31,7 @@ Foram criados seis itens piloto adicionais, não incluídos na avaliação princ
 ## Execução
 
 1. Congelar Git commit, hashes do dataset, catálogo, oráculo, prompts e configuração. Separar piloto e avaliação.
-2. O orçamento de provedor aprovado é zero. Para coleta real, avaliar modelo local, licença, hash dos pesos, runtime, memória, parâmetros e limites de tempo. Não usar as respostas do assistente que construiu os itens como benchmark independente. Respostas roteirizadas testam engenharia e não testam as hipóteses.
+2. O orçamento de provedor aprovado é zero. Para coleta real, avaliar modelo local, licença, hash dos pesos, runtime, memória, parâmetros e limites de tempo. Não usar respostas de quem criou os itens como benchmark independente. Respostas roteirizadas testam engenharia e não testam as hipóteses.
 3. Três repetições por item/condição são uma proposta para coleta futura: 162 execuções lógicas principais, sem contar piloto, retries e eventual segundo turno. Só executar depois de revisar o piloto, aprovar modelo e congelar protocolo. Nenhuma chamada paga está autorizada. O ensaio atual usa apenas os seis pilotos e uma repetição, com respostas fixas identificadas.
 4. Validar resposta estruturada; não corrigir automaticamente a semântica. Registrar bloqueios de segurança, erros de parsing, falhas de API e timeouts. Retry apenas para falha transitória, com limite e histórico; nenhuma tentativa desaparece.
 5. Executar SQL ou plano autorizado em isolamento; normalizar resultado conforme contrato.
