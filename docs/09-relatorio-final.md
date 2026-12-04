@@ -2,7 +2,7 @@
 
 ## Problema corrigido
 
-No commit anterior (`2715d9c`), `README.md` tinha **um byte**: uma quebra de linha. O arquivo bruto do GitHub devolvia o mesmo conteúdo; a falha estava no artefato versionado, não na renderização externa. O README foi reescrito com a pergunta de pesquisa, demonstração, três métricas, limites e reprodução. A inspeção final deve conferir o arquivo bruto e a página renderizada após o push.
+No commit anterior (`2715d9c`), `README.md` tinha **um byte**: uma quebra de linha. O arquivo bruto do GitHub devolvia o mesmo conteúdo; a falha estava no artefato versionado, não na renderização externa. O README foi reescrito com a pergunta de pesquisa, demonstração, três métricas, limites e reprodução. No commit `641f2a5`, a API do GitHub informou 4.748 bytes; a página renderizada respondeu HTTP 200 e exibiu o título, a tabela e as imagens.
 
 ## Refinamentos da entrega
 
@@ -24,4 +24,4 @@ Os metadados do artigo de Codd foram conferidos no registro do DOI. A [fonte pri
 
 ## Validação e limite
 
-Comandos, resultados de testes, inspeção de navegador, PDF e links estão em [reprodução](06-reproducao.md). A investigação principal é determinística e está concluída. O protocolo A/B/C com LLM continua separado, sem coleta principal ou taxa de acerto alegada.
+Comandos, resultados de testes, inspeção de navegador, PDF e links estão em [reprodução](06-reproducao.md). O [CI](https://github.com/lucasvidalsilva/lab-semantica-dados/actions/runs/47271688716) e o [deploy do Pages](https://github.com/lucasvidalsilva/lab-semantica-dados/actions/runs/47271720793) passaram para `641f2a5`. A página pública respondeu HTTP 200; no navegador, a troca para vendas concluídas mostrou R$ 1.940 e o motivo de exclusão do pedido 006, sem rolagem horizontal a 390 px. A investigação principal é determinística e está concluída. O protocolo A/B/C com LLM continua separado, sem coleta principal ou taxa de acerto alegada.
