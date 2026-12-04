@@ -1,69 +1,41 @@
-# Laboratório de Semântica de Dados
+﻿# Lab Semântica de Dados
 
-**Ambiguidade semântica na interpretação de dados**
+**Uma consulta pode executar sem erro e responder à pergunta errada.** Este laboratório usa uma loja fictícia para mostrar por que “quanto vendemos?” pode significar pedidos registrados, vendas concluídas ou vendas líquidas.
 
-Uma investigação aplicada sobre a distância entre uma consulta válida e uma resposta que representa a intenção de quem perguntou.
+![Prévia da página interativa do laboratório](site/preview.png)
 
-## Motivação
+A [página interativa](site/index.html) permite explorar **18 perguntas**, alternar o contexto das condições A/B/C, ver as consultas de referência e comparar valores calculados sobre sete pedidos sintéticos fixos. É HTML, CSS e JavaScript puro; não há login, API paga ou backend. O arquivo [data.json](site/data.json) é gerado pelo oráculo Python, não digitado à mão.
 
-Quando alguém pergunta «quanto vendemos?», o cálculo pode representar pedidos registrados, vendas concluídas ou vendas líquidas de devoluções. As três consultas podem executar corretamente. Sem uma definição compartilhada, porém, não há garantia de que a resposta represente a intenção original.
+Veja também o [carrossel de seis páginas](carousel/carrossel.pdf), com [fonte HTML editável](carousel/index.html), preparado para apresentar o caso sem atribuir resultados a modelos.
 
-O problema ganha importância quando modelos de linguagem passam a traduzir perguntas de negócio em consultas SQL. Este laboratório investiga como diferentes formas de representar o contexto afetam essa tradução, incluindo situações em que responder imediatamente não é a atitude adequada.
+## Experimente em dois minutos
 
-## O que será entregue
-
-- Dataset sintético comercial, determinístico e documentado, com casos de ambiguidade intencionais.
-- Catálogo de perguntas e referências verificadas, independente dos modelos avaliados.
-- Motor local para comparar estratégias de interpretação, executar consultas com segurança e registrar evidências.
-- Relatório técnico com resultados, erros, custo, limitações e instruções de reprodução.
-- Interface pública para explorar resultados previamente registrados, sem exigir credenciais dos visitantes.
-
-Não se pretende demonstrar superioridade universal de uma ferramenta, criar uma nova teoria científica ou construir um agente empresarial completo. O laboratório é uma investigação aplicada de escopo deliberadamente limitado.
-
-## Estado atual
-
-**Fundamentos validados e motor offline em desenvolvimento.** Além dos dados e do oráculo, existem 18 perguntas principais, seis pilotos, contratos de resposta, contextos A/B/C, compilador restrito, execução SQL isolada por opção explícita e ensaio com respostas fixas identificadas. O protocolo está no rascunho v0.3 após revisão conceitual independente; a conferência independente do SQL e o congelamento ainda faltam. Uma sondagem técnica de modelo local foi registrada, sem resultado comparativo, benchmark principal ou aplicação publicada. O orçamento de provedor é zero. Consulte o [parecer](planning/REVIEW_RESULTS.md), as [decisões](planning/DECISIONS.md), a [validação](planning/VALIDATION.md) e o [motor offline](docs/07-motor-offline.md).
-
-## Comece aqui
-
-1. [Fundamentação](docs/01-fundamentacao.md)
-2. [Metodologia](docs/02-metodologia.md)
-3. [Modelagem e regras](docs/03-modelagem.md)
-4. [Contrato de avaliação](docs/04-avaliacao.md)
-5. [Arquitetura e segurança](docs/05-arquitetura.md)
-6. [Referências](docs/referencias.md)
-7. [Primeiro experimento](experiments/exp-001/README.md)
-8. [Roadmap e aceites](planning/ROADMAP.md)
-
-Para continuar com Codex, leia [AGENTS.md](AGENTS.md) e utilize [START_HERE.md](START_HERE.md).
-
-## Reprodução local
-
-Requer uv e Python 3.12.15 (o uv pode provisioná-lo). Em PowerShell, execute na raiz:
+Requer [uv](https://docs.astral.sh/uv/getting-started/installation/) e Python 3.12. Na raiz do repositório:
 
 ```powershell
-$env:UV_CACHE_DIR = Join-Path $PWD '.cache/uv'
-$env:UV_PYTHON_INSTALL_DIR = Join-Path $PWD '.python'
 uv sync --locked
 uv run --locked pytest
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked python -m lab_semantica --dataset fixture --output artifacts/fixture
-uv run --locked python -m lab_semantica --dataset generated --output artifacts/generated
+uv run --locked python -m http.server 8765 --directory site
 ```
 
-A instalação inicial requer os pacotes e o runtime disponíveis em cache ou acesso à rede. Depois de instalada, a geração e os testes são locais; use `UV_OFFLINE=1` no ambiente para impedir downloads pelo uv. Cada saída exige diretório novo e contém banco DuckDB, snapshot JSON, referências e manifesto com hashes. Na fixture: pedidos registrados **260000**, vendas concluídas **180000** e vendas líquidas **160000** centavos. Esses valores validam o oráculo; não medem adequação de modelos.
+Abra **http://127.0.0.1:8765**. Para verificar os números da página, rode `uv run --locked python -m lab_semantica.site_data` e execute os testes novamente. O teste de integridade confere que `site/data.json` coincide com o catálogo e o oráculo atuais.
 
-Detalhes de versões, invariantes, formatos e reprodução offline em [Reprodução e implementação](docs/06-reproducao.md).
+## Teste uma resposta própria
 
-Para testar o percurso completo com respostas roteirizadas, sem instalar modelo nem usar API:
+O laboratório não exige instalar um modelo. Gere uma resposta JSON com a ferramenta de sua escolha ou edite o [exemplo de TIME-04](examples/time04-response.json); depois confira o contrato e o resultado:
 
 ```powershell
-uv run --locked python -m lab_semantica.run --output artifacts/offline-rehearsal
+uv run --locked python -m lab_semantica.check_response --question TIME-04 --condition C --response examples/time04-response.json --output artifacts/minha-checagem
 ```
 
-O comando gera eventos, manifesto e relatório. Executa planos controlados em C, bloqueia SQL livre em A/B e conserva julgamentos pendentes de revisão. **É um teste de engenharia, sem comparação de desempenho entre modelos ou condições.**
+O exemplo retorna **196000 centavos** para pedidos registrados em novembro e concluídos até 15/12 no dataset de sete pedidos. A saída fica em `artifacts/minha-checagem/check.json`. `pending_review` significa que números e estrutura passaram, mas a explicação textual ainda exige julgamento humano. SQL direto nas condições A/B só é executado com `--docker-exe` explícito e o contêiner isolado construído conforme a [arquitetura](docs/05-arquitetura.md).
 
-## Autoria e licenciamento
+## O que é evidência aqui
 
-Projeto autoral de **lucasvidalsilva**. Código original sob [licença MIT](LICENSE), confirmada pelo mantenedor. Não redistribuir datasets ou materiais de terceiros sem verificar seus termos.
+- **Dados e oráculo:** fixture de quatro pedidos com valores manuais de 260000, 180000 e 160000 centavos; contraste fixo de sete pedidos para testar datas, status e devoluções; gerador determinístico maior disponível.
+- **Protocolo:** 18 perguntas principais em três famílias, seis pilotos separados e rascunho v0.3 revisado conceitualmente por R1. Condição A recebe schema; B acrescenta definições; C acrescenta catálogo e compilador de métricas.
+- **Verificação:** testes, Ruff, CI em Windows/Ubuntu e trilha de hashes. A página mostra apenas referências sintéticas. **Não há resultado comparativo de LLM nem alegação de que B ou C venceu.**
+
+Para aprofundar, leia [metodologia](docs/02-metodologia.md), [modelagem](docs/03-modelagem.md), [avaliação](docs/04-avaliacao.md), [reprodução](docs/06-reproducao.md) e [evidências de validação](planning/VALIDATION.md). O [roadmap](planning/ROADMAP.md) separa o laboratório demonstrável de uma eventual coleta com modelos.
+
+Projeto de [lucasvidalsilva](https://github.com/lucasvidalsilva). Código original sob [MIT](LICENSE). Dados e perguntas são sintéticos; não use informações de empresa ou credenciais nos testes.

@@ -1,0 +1,15 @@
+{
+  "action": "answer",
+  "explanation": "Soma os itens dos pedidos registrados em novembro que foram concluídos até 15 de dezembro.",
+  "interpretation_ids": [
+    "completed_order_value_by_order_date"
+  ],
+  "metric_requests": [
+    {
+      "cutoff": "2026-12-16T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "metric_id": "completed_order_value_by_order_date",
+      "start": "2026-11-01T00:00:00Z"
+    }
+  ]
+}

@@ -64,3 +64,10 @@ As respostas do mantenedor confirmam público, orçamento, autoria e licença; n
 | D25 | Incorporar o parecer de R1 no rascunho v0.3 | R1 declarou não ter participado da autoria. Manteve 15 itens e pediu três reescritas. MET-02 ganhou redação natural e cutoff explícito em contexto. MET-04 deixou de chamar pedidos cancelados/pendentes de “faturamento”. TIME-04 deixou de chamá-los de “vendido” e agora contrasta data de registro com data de confirmação, usando cutoff 15/12 aprovado por R1. Referência e template C foram implementados separadamente e testados. | Revisão conceitual concluída; SQL e protocolo final ainda pendentes. |
 | D26 | Aceitar distribuição 8 determinados, 3 ambíguos, 4 por regra e 3 irrespondíveis | Preservar plausibilidade dos itens teve prioridade sobre simetria da grade 6/3/6/3. Nenhum item foi removido e as três famílias mantêm seis perguntas cada. | Rascunho v0.3; congelamento pendente. |
 | D27 | Interpretar “até 15 de dezembro” de TIME-04 como dia 15 inclusivo | O limite técnico UTC é 16/12/2026 às 00:00 exclusivo. Um teste contrastivo inclui confirmação em 15/12 e exclui a de 16/12. TIME-05 mantém seu cutoff diferente, 15/12 exclusivo. | Implementada no rascunho v0.3; validar na revisão final. |
+
+## Escopo de demonstração — orientação do mantenedor
+
+| ID | Decisão | Justificativa e evidência | Estado |
+|---|---|---|---|
+| D28 | Entregar um laboratório técnico explorável sem depender de coleta LLM | O mantenedor priorizou um repositório claro para profissionais de tecnologia e uma página interativa que mostre dados, regras, consultas e reprodução. Modelo e comparação A/B/C tornam-se extensão opcional. Não transformar referências sintéticas em resultados de LLM. | Adotada; página local e exportação implementadas. |
+| D29 | Permitir teste com respostas JSON fornecidas por qualquer pessoa | CLI local valida o contrato, executa plano C ou SQL em Docker opt-in, compara com oráculo e mantém explicação pendente de revisão humana. Nenhum modelo ou API é requerido. | Implementada; ver exemplo em examples/. |

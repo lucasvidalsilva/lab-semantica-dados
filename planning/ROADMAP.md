@@ -32,24 +32,26 @@ Evidência e limites: [validação local](VALIDATION.md). A reprodução limpa d
 
 Aceite: pipeline completo offline com respostas de teste identificadas; segurança revisada; falhas e denominadores registrados. Nenhuma execução externa sem aprovação.
 
-O ensaio dos seis pilotos funciona sem API. Bloqueios de A/B no ensaio padrão são evidência da proteção ativa, não desempenho inferior dessas condições. A fase não está concluída: revisão humana, adjudicação e revisão final da execução isolada continuam pendentes. A CI Linux/Windows foi validada; testes Docker são opt-in locais. Não iniciar coleta principal nem UI.
+O ensaio dos seis pilotos funciona sem API. Bloqueios de A/B no ensaio padrão são evidência da proteção ativa, não desempenho inferior dessas condições. A CI Linux/Windows foi validada; testes Docker são opt-in locais. Adjudicação e revisão final do isolamento são requisitos de uma coleta comparativa, não da demonstração estática com referências sintéticas.
 
-## Fase 3 — Coleta e análise
+## Fase 3 — Laboratório demonstrável sem modelo obrigatório
 
-- [ ] Ler fontes integrais, revisar piloto, congelar protocolo e hashes.
-- [ ] Aprovar modelo local, parâmetros, limites de recursos e retenção após piloto; executar coleta. Orçamento de provedor: zero. Ollama e Qwen3 4B foram instalados e passaram por uma sondagem técnica, sem coleta principal.
-- [ ] Gerar relatório a partir dos registros e revisar erros.
+- [x] Gerar dados de apresentação diretamente do catálogo e do oráculo, com hashes e teste de atualização.
+- [x] Permitir que qualquer pessoa forneça uma resposta JSON para checagem local, sem instalar modelo; SQL livre exige Docker isolado explícito.
+- [x] Validar página estática responsiva, navegação e reprodução local com lockfile.
+- [x] Entregar carrossel visual de seis páginas que explica o contraste sem inventar desempenho de LLM.
 
-Aceite: manifesto, dados, métricas, consultas, limites e resultados negativos auditáveis; reprodução local da avaliação.
+Aceite: visitante entende o caso, explora perguntas e referências reais do dataset sintético, e reproduz os números sem credenciais. Não atribuir desempenho a A/B/C sem coleta real.
 
-## Fase 4 — Entrega pública
+## Fase 4 — Compartilhamento
 
-- [ ] Interface estática baseada em evidências registradas; acessibilidade e uso em mobile.
-- [ ] README com instruções reais de reprodução, licença aprovada, revisão de segredos.
-- [ ] Aprovação do mantenedor para publicar GitHub e interface.
+- [x] Implementar interface estática local baseada em referências calculadas, com acessibilidade e layout mobile.
+- [x] Concluir README curto com acesso visual, reprodução, licença e revisão de segredos.
+- [x] Preparar workflow manual de GitHub Pages com ações fixadas por SHA; ainda não executado.
+- [ ] Obter aprovação do mantenedor para tornar repositório/site públicos.
 
-Aceite: visitante consegue investigar casos e rastrear resultados sem credenciais.
+Aceite: repositório público e página acessíveis, com links funcionais e sem credenciais.
 
-## Fase 5 — Distribuição (standby)
+## Extensão opcional — comparação com modelo local
 
-Carrossel e texto já possuem direção editorial acordada em conversa. Revisar escrita, ilustração e identidade visual com resultados reais antes de publicar. Não antecipar resultados nem iniciar design agora.
+Uma coleta A/B/C com modelo local continua possível, mas não é requisito para publicar este laboratório demonstrável. Se for feita, antes congelar protocolo, revisar integralmente fontes e SQL, validar piloto e isolamento, implementar adjudicação, registrar modelo/configuração/hashes e publicar falhas e denominadores. Ollama e Qwen3 4B foram sondados, sem coleta principal. Orçamento de provedor: zero. Não apresentar uma sondagem como comparação empírica.

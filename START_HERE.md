@@ -1,7 +1,7 @@
-# Continuidade no Codex
+﻿# Comece aqui
 
-Abra a pasta raiz e use a mensagem abaixo. A leitura dos documentos não requer instalação. A fase 1 está validada e o motor offline da fase 2 inclui execução SQL isolada por opção explícita; revisão humana e coleta principal seguem pendentes. Instruções de execução estão no README, em docs/06-reproducao.md e em docs/07-motor-offline.md. Orçamento de provedor zero; autoria pública `lucasvidalsilva`; MIT confirmada. O repositório GitHub privado foi vinculado com autorização do mantenedor.
+O [README](README.md) abre com a demonstração visual e os comandos mínimos. Para explorar as 18 perguntas, inicie a [página estática](site/index.html) com o servidor local indicado no README. O [carrossel](carousel/carrossel.pdf) resume o caso para apresentação; sua [fonte HTML](carousel/index.html) é editável.
 
-> Leia AGENTS.md, README.md, planning/ROADMAP.md, planning/DECISIONS.md e os documentos da fundação. Confira planning/VALIDATION.md e reproduza a fase 1 antes de alterá-la. Preserve DEV-EXP-001-Q01 como teste de aceitação de desenvolvimento e suas expectativas independentes. Registre novas divergências e decisões. Trabalhe apenas no escopo autorizado pelo mantenedor; não avance para coleta principal, UI ou publicação sem cumprir os gates do roadmap. Execute testes e lint, documente comandos efetivamente validados e informe o que falta. Preserve o protocolo como rascunho até revisão humana. O mantenedor autorizou o repositório privado e pushes durante a implementação; chamadas pagas continuam proibidas.
+Para reproduzir os fundamentos, consulte [modelagem](docs/03-modelagem.md), [avaliação](docs/04-avaliacao.md), [reprodução](docs/06-reproducao.md) e [validação](planning/VALIDATION.md). O [roadmap](planning/ROADMAP.md) distingue a demonstração atual de uma futura coleta comparativa com modelos.
 
-Antes da execução principal, revisar o catálogo, conferir as referências na íntegra, aprovar orçamento e versão de modelo, validar isolamento e congelar protocolo/dataset.
+Os números da página são referências de dados sintéticos calculadas pelo oráculo. **Não há resultado comparativo de LLM.** O protocolo v0.3 permanece em revisão; aprovação integral do SQL, adjudicação e congelamento só são necessários para uma coleta principal.
