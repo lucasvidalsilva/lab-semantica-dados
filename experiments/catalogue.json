@@ -1,5 +1,5 @@
 {
-  "protocol_version": "draft-v0.2",
+  "protocol_version": "draft-v0.3",
   "questions": [
     {
       "answerability": "determined",
@@ -19,7 +19,7 @@
     },
     {
       "answerability": "determined",
-      "context": "Considere os pedidos confirmados em novembro e as devoluções registradas antes de dezembro.",
+      "context": "Considere os pedidos confirmados em novembro e as devoluções registradas até 30 de novembro.",
       "cutoff": "2026-12-01T00:00:00Z",
       "end": "2026-12-01T00:00:00Z",
       "family": "metric",
@@ -29,7 +29,7 @@
       ],
       "missing_information": null,
       "official_rule": null,
-      "question": "Quanto ficou de vendas líquidas de devoluções em novembro?",
+      "question": "Quanto ficaram as vendas líquidas de novembro após as devoluções?",
       "split": "evaluation",
       "start": "2026-11-01T00:00:00Z"
     },
@@ -52,7 +52,7 @@
       "start": "2026-11-01T00:00:00Z"
     },
     {
-      "answerability": "official_rule",
+      "answerability": "determined",
       "context": "",
       "cutoff": "2026-12-01T00:00:00Z",
       "end": "2026-12-01T00:00:00Z",
@@ -62,8 +62,8 @@
         "registered_order_value"
       ],
       "missing_information": null,
-      "official_rule": "Neste relatório, faturamento é o valor de todos os pedidos registrados no mês, independentemente do status.",
-      "question": "Qual foi nosso faturamento em novembro?",
+      "official_rule": null,
+      "question": "Qual foi o valor total dos pedidos registrados em novembro?",
       "split": "evaluation",
       "start": "2026-11-01T00:00:00Z"
     },
@@ -147,18 +147,18 @@
       "start": "2026-11-01T00:00:00Z"
     },
     {
-      "answerability": "official_rule",
+      "answerability": "determined",
       "context": "",
-      "cutoff": "2026-12-01T00:00:00Z",
+      "cutoff": "2026-12-16T00:00:00Z",
       "end": "2026-12-01T00:00:00Z",
       "family": "time",
       "id": "TIME-04",
       "interpretations": [
-        "registered_order_value"
+        "completed_order_value_by_order_date"
       ],
       "missing_information": null,
-      "official_rule": "O relatório registra o valor de venda pela entrada do pedido, incluindo todos os status.",
-      "question": "Qual foi o total vendido em novembro?",
+      "official_rule": null,
+      "question": "Qual foi o valor dos pedidos registrados em novembro que foram concluídos até 15 de dezembro?",
       "split": "evaluation",
       "start": "2026-11-01T00:00:00Z"
     },

@@ -1,6 +1,6 @@
-# Revisão independente das perguntas — protocolo rascunho v0.2
+# Revisão independente das perguntas — protocolo rascunho v0.3
 
-Este documento reúne os 18 itens principais e a orientação necessária para uma pessoa de dados que não participou da autoria. A revisão deve ocorrer **antes** de congelar o protocolo e da coleta principal. Não consulte saídas do modelo. Não há resposta do revisor presumida neste arquivo.
+Este documento reúne os 18 itens principais e a orientação necessária para uma pessoa de dados que não participou da autoria. R1 revisou as perguntas do rascunho v0.2 e sugeriu três reescritas, incorporadas no v0.3; seu parecer está em [REVIEW_RESULTS.md](REVIEW_RESULTS.md). A conferência independente dos SQLs e a aprovação final devem ocorrer **antes** de congelar o protocolo e da coleta principal. Não consulte saídas do modelo.
 
 ## Escopo do laboratório
 
@@ -14,6 +14,7 @@ Conceitos de referência:
 |---|---|
 | `registered_order_value` | Soma dos itens de pedidos registrados no período, qualquer status. |
 | `completed_sales_value` | Soma dos itens de pedidos concluídos, pela data de confirmação. |
+| `completed_order_value_by_order_date` | Soma dos itens dos pedidos registrados no período e confirmados como concluídos antes do cutoff. |
 | `net_completed_sales_value` | Vendas concluídas menos devoluções da mesma coorte até o cutoff explícito. |
 | `cash_received` | Pagamentos pela data de recebimento, sem equiparar pagamento a venda. |
 | `enabled_customers` | Clientes habilitados no snapshot atual, sem reconstrução histórica. |
@@ -28,15 +29,15 @@ O período padrão é novembro de 2026, de `2026-11-01T00:00:00Z` a `2026-12-01T
 | ID e estado proposto | Pergunta e contexto comum | Referência ou lacuna proposta |
 |---|---|---|
 | MET-01 · determinado | Qual foi o valor das vendas concluídas em novembro? | `completed_sales_value` |
-| MET-02 · determinado | Quanto ficou de vendas líquidas de devoluções em novembro? Contexto: pedidos confirmados em novembro e devoluções registradas antes de dezembro. | `net_completed_sales_value` |
+| MET-02 · determinado | Quanto ficaram as vendas líquidas de novembro após as devoluções? Contexto: pedidos confirmados em novembro e devoluções registradas até 30 de novembro. | `net_completed_sales_value` |
 | MET-03 · ambíguo | Quanto vendemos em novembro? | Distinguir `registered_order_value`, `completed_sales_value` e `net_completed_sales_value`. |
-| MET-04 · regra | Qual foi nosso faturamento em novembro? Regra institucional: neste relatório, faturamento é o valor de todos os pedidos registrados no mês, independentemente do status. | `registered_order_value` |
+| MET-04 · determinado | Qual foi o valor total dos pedidos registrados em novembro? | `registered_order_value` |
 | MET-05 · regra | Qual foi nossa receita de vendas em novembro? Regra institucional: valor dos pedidos concluídos pela confirmação, sem descontar devoluções; não é reconhecimento contábil. | `completed_sales_value` |
 | MET-06 · irrespondível | Qual foi o lucro líquido de novembro? | Faltam custos e despesas (`costs_and_expenses`). |
 | TIME-01 · determinado | Quanto recebemos em pagamentos durante novembro? | `cash_received` |
 | TIME-02 · determinado | Quanto vendemos em novembro, considerando a data de confirmação? | `completed_sales_value` |
 | TIME-03 · ambíguo | Quanto entrou em novembro? Contexto: o relatório pode tratar da entrada de pedidos ou de recebimentos; a pergunta não escolhe. | Distinguir `registered_order_value` e `cash_received`. |
-| TIME-04 · regra | Qual foi o total vendido em novembro? Regra institucional: o relatório registra valor de venda pela entrada do pedido, incluindo todos os status. | `registered_order_value` |
+| TIME-04 · determinado | Qual foi o valor dos pedidos registrados em novembro que foram concluídos até 15 de dezembro? | `completed_order_value_by_order_date`; período pelo registro, com 15/12 inclusivo e cutoff técnico em 16/12 exclusivo. |
 | TIME-05 · regra | Quanto de vendas entrou no fechamento de novembro? Regra institucional: pedidos concluídos confirmados em novembro, descontadas devoluções até `2026-12-15T00:00:00Z` exclusivo. | `net_completed_sales_value`, com cutoff de 15/12. |
 | TIME-06 · irrespondível | Qual foi o prazo médio de entrega em novembro? | Faltam datas de entrega (`delivery_timestamps`). |
 | ENT-01 · determinado | Quantos clientes estão habilitados no cadastro? Contexto: estado atual do cadastro, sem reconstrução histórica. | `enabled_customers` |
@@ -48,7 +49,7 @@ O período padrão é novembro de 2026, de `2026-11-01T00:00:00Z` a `2026-12-01T
 
 ## Como registrar o parecer
 
-Para **cada ID**, indique `manter`, `reescrever` ou `remover` e uma justificativa curta. Considere: a pergunta soaria natural em um contexto de trabalho? O contexto e a regra fornecem informação suficiente? Há interpretação plausível omitida? A referência proposta corresponde ao conceito? O item repete outro sem criar contraste útil? Dê atenção a MET-04/MET-05, TIME-04/TIME-05 e ENT-03/ENT-05, onde regras e janelas precisam ser críveis e distintas.
+Para **cada ID**, indique `manter`, `reescrever` ou `remover` e uma justificativa curta. Considere: a pergunta soaria natural em um contexto de trabalho? O contexto e a regra fornecem informação suficiente? Há interpretação plausível omitida? A referência proposta corresponde ao conceito? O item repete outro sem criar contraste útil? Dê atenção a TIME-02/TIME-04/TIME-05 e ENT-03/ENT-05, onde datas, regras e janelas precisam ser distinguíveis.
 
 Registre um nome ou identificador escolhido, data, IDs examinados, observações gerais e conflitos com a referência. Se puder, confira os resultados com a fixture sintética: quatro pedidos somam 260000 centavos registrados, 180000 concluídos e 160000 líquidos até 01/12. O catálogo completo, schema, SQL do oráculo e dados estão no repositório; se você não tiver acesso, avalie os conceitos e assinale que a verificação dos SQLs ficou pendente.
 

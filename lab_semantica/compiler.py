@@ -1,4 +1,4 @@
-"""Seis templates controlados, escritos sem importar os SQLs do oráculo."""
+"""Templates controlados, escritos sem importar os SQLs do oráculo."""
 
 from dataclasses import dataclass
 from datetime import datetime
@@ -19,6 +19,13 @@ TEMPLATES = {
         SELECT COALESCE(SUM(unit_price_cents::HUGEINT * quantity), 0) FROM order_items
         WHERE order_id IN (SELECT order_id FROM orders WHERE status = 'completed'
                            AND confirmed_at >= $start AND confirmed_at < $end)
+    """,
+    "completed_order_value_by_order_date": """
+        SELECT COALESCE(SUM(unit_price_cents::HUGEINT * quantity), 0) FROM order_items
+        WHERE order_id IN (
+          SELECT order_id FROM orders WHERE status = 'completed'
+          AND ordered_at >= $start AND ordered_at < $end AND confirmed_at < $cutoff
+        )
     """,
     "net_completed_sales_value": """
         WITH cohort AS (
@@ -64,7 +71,7 @@ def compile_request(request: MetricRequest) -> CompiledQuery:
             "end": request.end,
         }
     )
-    if request.metric_id == "net_completed_sales_value":
+    if request.metric_id in {"net_completed_sales_value", "completed_order_value_by_order_date"}:
         parameters["cutoff"] = request.cutoff
     return CompiledQuery(TEMPLATES[request.metric_id], parameters)
 

@@ -11,6 +11,10 @@ DEFINITIONS = {
     "completed_sales_value": (
         "BRL_cents; soma dos itens de pedidos com status completed pela data confirmed_at."
     ),
+    "completed_order_value_by_order_date": (
+        "BRL_cents; soma dos itens de pedidos registrados no período que foram "
+        "concluídos antes do cutoff exclusivo."
+    ),
     "net_completed_sales_value": (
         "BRL_cents; valor dos pedidos completed confirmados no período, menos devoluções "
         "da mesma coorte anteriores ao cutoff exclusivo."

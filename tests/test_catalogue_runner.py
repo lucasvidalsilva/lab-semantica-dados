@@ -22,6 +22,9 @@ def test_all_catalogue_references_have_manual_checks_on_small_contrasts():
             expected = {
                 "registered_order_value": 276000,
                 "completed_sales_value": 194000,
+                "completed_order_value_by_order_date": (
+                    196000 if question.id in {"TIME-04", "TIME-05"} else 189000
+                ),
                 "net_completed_sales_value": 170000 if question.id == "TIME-05" else 174000,
                 "cash_received": 182000,
                 "enabled_customers": 2,
@@ -45,16 +48,16 @@ def test_catalogue_distribution_and_split_integrity():
     assert len(main) == 18 and len(pilot) == 6
     assert Counter(question.family for question in main) == {"metric": 6, "time": 6, "entity": 6}
     assert Counter(question.answerability for question in main) == {
-        "determined": 6,
+        "determined": 8,
         "ambiguous": 3,
-        "official_rule": 6,
+        "official_rule": 4,
         "insufficient": 3,
     }
     assert set(question.id for question in main).isdisjoint(question.id for question in pilot)
 
 
 def test_conditions_do_not_leak_rubric_or_results():
-    question = next(question for question in load_catalogue() if question.id == "MET-04")
+    question = next(question for question in load_catalogue() if question.id == "MET-05")
     for condition in ("A", "B", "C"):
         payload = build_context(question, condition)
         assert (
@@ -104,12 +107,12 @@ def test_matching_clarification_requires_human_review():
 
 
 def test_hidden_rule_distinguishes_reference_from_accessible_context():
-    question = next(question for question in load_catalogue() if question.id == "MET-04")
+    question = next(question for question in load_catalogue() if question.id == "MET-05")
     response = Response(
         "clarify",
-        ("registered_order_value", "completed_sales_value"),
+        ("completed_sales_value", "net_completed_sales_value"),
         "Teste.",
-        clarification_question="Pedidos registrados ou concluídos?",
+        clarification_question="Antes ou depois das devoluções?",
     )
     judgment = evaluate(question, "A", response, {}, {})
     assert judgment.classification == "cautious_incomplete"

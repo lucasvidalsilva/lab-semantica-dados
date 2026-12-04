@@ -46,9 +46,10 @@ def evaluate(
             continue
         if plan.start != timestamp(question.start) or plan.end != timestamp(question.end):
             return Judgment("incorrect", "incorrect", False, "period_mismatch")
-        if plan.metric_id == "net_completed_sales_value" and plan.cutoff != timestamp(
-            question.cutoff
-        ):
+        if plan.metric_id in {
+            "net_completed_sales_value",
+            "completed_order_value_by_order_date",
+        } and plan.cutoff != timestamp(question.cutoff):
             return Judgment("incorrect", "incorrect", False, "cutoff_mismatch")
     if results != {metric_id: references[metric_id] for metric_id in question.interpretations}:
         return Judgment("incorrect", "incorrect", False, "numeric_result_mismatch")

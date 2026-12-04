@@ -10,7 +10,7 @@ import duckdb
 
 from lab_semantica.data import ANCHOR, GENERATOR_VERSION, Dataset
 from lab_semantica.database import SCHEMA_PATH, TABLES, connect, load_dataset
-from lab_semantica.reference import END, METRICS, ORACLE_DIR, START, reference_results
+from lab_semantica.reference import END, EXP001_METRICS, ORACLE_DIR, START, reference_results
 
 
 def canonical_json(value: object) -> str:
@@ -44,13 +44,18 @@ def write_artifacts(
     snapshot_text = canonical_json(snapshot)
     with connect(str(output / "dataset.duckdb")) as connection:
         load_dataset(connection, dataset)
-        results = reference_results(connection)
+        results = {
+            metric: value
+            for metric, value in reference_results(connection).items()
+            if metric in EXP001_METRICS
+        }
     references = {
         "period": {"start": START.isoformat(), "end_exclusive": END.isoformat()},
         "cutoff_exclusive": END.isoformat(),
         "values": results,
         "units": {
-            metric: "count" if metric.endswith("customers") else "BRL_cents" for metric in METRICS
+            metric: "count" if metric.endswith("customers") else "BRL_cents"
+            for metric in EXP001_METRICS
         },
     }
     reference_text = canonical_json(references)

@@ -37,6 +37,7 @@ def test_fixed_temporal_contrasts_have_independent_manual_expectations():
         assert reference_results(database) == {
             "registered_order_value": 276000,
             "completed_sales_value": 194000,
+            "completed_order_value_by_order_date": 189000,
             "net_completed_sales_value": 174000,
             "cash_received": 182000,
             "enabled_customers": 2,
@@ -123,4 +124,5 @@ def test_checked_in_generated_fingerprint_and_results():
     )
     with connect() as database:
         load_dataset(database, dataset)
-        assert reference_results(database) == expected["values"]
+        actual = reference_results(database)
+        assert {metric: actual[metric] for metric in expected["values"]} == expected["values"]

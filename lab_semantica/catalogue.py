@@ -27,7 +27,7 @@ class Question:
 
 def load_catalogue(path: Path = CATALOGUE_PATH) -> tuple[Question, ...]:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if payload["protocol_version"] != "draft-v0.2":
+    if payload["protocol_version"] != "draft-v0.3":
         raise ValueError("Unexpected protocol version")
     questions = []
     seen = set()

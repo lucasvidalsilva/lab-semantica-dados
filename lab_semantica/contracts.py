@@ -8,6 +8,7 @@ METRIC_IDS = frozenset(
     {
         "registered_order_value",
         "completed_sales_value",
+        "completed_order_value_by_order_date",
         "net_completed_sales_value",
         "cash_received",
         "enabled_customers",

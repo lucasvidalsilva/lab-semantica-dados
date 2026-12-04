@@ -145,7 +145,7 @@ def run_simulation(
                 "model_id": "scripted-fixture-v1",
                 "provider": "none",
                 "simulation": True,
-                "protocol_version": "draft-v0.2",
+                "protocol_version": "draft-v0.3",
                 "dataset_sha256": dataset_hash,
                 "prompt_sha256": sha256(context_text.encode("utf-8")),
                 "context": context,
@@ -191,7 +191,7 @@ def run_simulation(
     ]
     manifest = {
         **summary,
-        "protocol_version": "draft-v0.2",
+        "protocol_version": "draft-v0.3",
         "dataset_sha256": dataset_hash,
         "catalogue_sha256": sha256(CATALOGUE_PATH.read_bytes()),
         "scripted_responses_sha256": sha256(SCRIPT_PATH.read_bytes()),

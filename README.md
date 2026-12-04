@@ -22,7 +22,7 @@ Não se pretende demonstrar superioridade universal de uma ferramenta, criar uma
 
 ## Estado atual
 
-**Fundamentos validados e motor offline em desenvolvimento.** Além dos dados e do oráculo, existem 18 perguntas principais, seis pilotos, contratos de resposta, contextos A/B/C, compilador restrito, execução SQL isolada por opção explícita e ensaio com respostas fixas identificadas. O protocolo continua como rascunho v0.2; uma sondagem técnica de modelo local foi registrada, sem resultado comparativo, benchmark principal ou aplicação publicada. O orçamento de provedor é zero. A revisão independente está preparada em um [documento único](planning/REVIEW_PACKET.md). Consulte as [decisões](planning/DECISIONS.md), a [validação](planning/VALIDATION.md) e o [motor offline](docs/07-motor-offline.md).
+**Fundamentos validados e motor offline em desenvolvimento.** Além dos dados e do oráculo, existem 18 perguntas principais, seis pilotos, contratos de resposta, contextos A/B/C, compilador restrito, execução SQL isolada por opção explícita e ensaio com respostas fixas identificadas. O protocolo está no rascunho v0.3 após revisão conceitual independente; a conferência independente do SQL e o congelamento ainda faltam. Uma sondagem técnica de modelo local foi registrada, sem resultado comparativo, benchmark principal ou aplicação publicada. O orçamento de provedor é zero. Consulte o [parecer](planning/REVIEW_RESULTS.md), as [decisões](planning/DECISIONS.md), a [validação](planning/VALIDATION.md) e o [motor offline](docs/07-motor-offline.md).
 
 ## Comece aqui
 

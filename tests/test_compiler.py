@@ -38,6 +38,12 @@ def test_compiler_retains_fixture_manual_values(connection):
         == 180000
     )
     assert (
+        execute_request(
+            connection, MetricRequest("completed_order_value_by_order_date", START, END, END)
+        )
+        == 180000
+    )
+    assert (
         execute_request(connection, MetricRequest("net_completed_sales_value", START, END, END))
         == 160000
     )

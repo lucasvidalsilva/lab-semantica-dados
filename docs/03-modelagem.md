@@ -19,6 +19,7 @@ FKs válidas, IDs únicos, quantidades positivas, valores não negativos, status
 
 - registered_order_value: soma dos itens de pedidos registrados no período, independentemente do status.
 - completed_sales_value: soma dos itens dos pedidos concluídos, agrupados por confirmed_at no período.
+- completed_order_value_by_order_date: soma dos itens dos pedidos registrados no período que foram concluídos antes do cutoff exclusivo; difere de agrupar pela data de confirmação.
 - net_completed_sales_value: valor dos pedidos concluídos menos devoluções registradas até cutoff explícito, para a coorte confirmada no período; não é receita contábil reconhecida. Uma devolução posterior ao período pode modificar a coorte se o cutoff mudar.
 - cash_received: pagamentos registrados no período, independentemente da data do pedido; não equivale a venda.
 - enabled_customers: clientes com enabled TRUE no snapshot (não reconstruir estado histórico sem histórico).

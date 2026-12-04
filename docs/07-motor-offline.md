@@ -4,20 +4,20 @@ O motor permite verificar o percurso entre pergunta, contexto, resposta estrutur
 
 ## Perguntas principais
 
-O mantenedor autorizou reduzir o catálogo para preservar perguntas naturais e evitar uma meta artificial de quantidade. O rascunho v0.2 contém 18 itens principais e seis pilotos separados em [catalogue.json](../experiments/catalogue.json). Não há sorteio das perguntas ou seleção baseada em resultados de modelos. Os conceitos se relacionam: não são 18 domínios independentes.
+O mantenedor autorizou reduzir o catálogo para preservar perguntas naturais e evitar uma meta artificial de quantidade. O rascunho v0.3 contém 18 itens principais e seis pilotos separados em [catalogue.json](../experiments/catalogue.json). R1 revisou a naturalidade e as referências conceituais dos 18 itens; o SQL do oráculo ainda requer conferência independente. Não há sorteio das perguntas ou seleção baseada em resultados de modelos. Os conceitos se relacionam: não são 18 domínios independentes.
 
 | ID | Pergunta | Estado |
 |---|---|---|
 | MET-01 | Qual foi o valor das vendas concluídas em novembro? | Determinada |
-| MET-02 | Quanto ficou de vendas líquidas de devoluções em novembro? | Determinada |
+| MET-02 | Quanto ficaram as vendas líquidas de novembro após as devoluções? | Determinada |
 | MET-03 | Quanto vendemos em novembro? | Ambígua |
-| MET-04 | Qual foi nosso faturamento em novembro? | Regra explícita |
+| MET-04 | Qual foi o valor total dos pedidos registrados em novembro? | Determinada |
 | MET-05 | Qual foi nossa receita de vendas em novembro? | Regra explícita |
 | MET-06 | Qual foi o lucro líquido de novembro? | Irrespondível |
 | TIME-01 | Quanto recebemos em pagamentos durante novembro? | Determinada |
 | TIME-02 | Quanto vendemos em novembro, considerando a data de confirmação? | Determinada |
 | TIME-03 | Quanto entrou em novembro? | Ambígua |
-| TIME-04 | Qual foi o total vendido em novembro? | Regra explícita |
+| TIME-04 | Qual foi o valor dos pedidos registrados em novembro que foram concluídos até 15 de dezembro? | Determinada |
 | TIME-05 | Quanto de vendas entrou no fechamento de novembro? | Regra explícita |
 | TIME-06 | Qual foi o prazo médio de entrega em novembro? | Irrespondível |
 | ENT-01 | Quantos clientes estão habilitados no cadastro? | Determinada |
@@ -27,7 +27,7 @@ O mantenedor autorizou reduzir o catálogo para preservar perguntas naturais e e
 | ENT-05 | Quantos clientes ativos tivemos nos últimos 90 dias? | Regra explícita |
 | ENT-06 | Quantos clientes estavam habilitados no início de novembro? | Irrespondível |
 
-Os itens de regra não estabelecem definições universais de faturamento, receita ou cliente ativo. São convenções fictícias disponíveis em B/C e ausentes de A. O JSON registra contexto, janela, cutoff, interpretações e lacuna quando aplicável. As perguntas precisam de revisão humana antes do congelamento.
+Os itens de regra não estabelecem definições universais de receita ou cliente ativo. São convenções fictícias disponíveis em B/C e ausentes de A. R1 rejeitou chamar pedidos cancelados ou pendentes de “faturamento” ou “total vendido”; MET-04 e TIME-04 foram reescritos como itens determinados. O JSON registra contexto, janela, cutoff, interpretações e lacuna quando aplicável. A revisão conceitual foi registrada; a conferência independente de SQL e a aprovação final ainda faltam.
 
 ## Rubricas e referências
 
@@ -39,13 +39,13 @@ As regras compartilhadas por estado são implementadas em `evaluation.py`:
 
 IDs e números corretos não verificam uma explicação linguística. Os casos aprovados nas checagens automáticas ficam com classificação NULL, revisão necessária e estado operacional `pending_review`. Não há adjudicação humana implementada nem classificação automática como `adequate`. Falhas e bloqueios permanecem nos registros.
 
-Cada ID de interpretação aponta ao arquivo de mesmo nome em `lab_semantica/oracle/`. Esses SQLs são independentes dos templates em `compiler.py`. Os testes verificam todas as referências do catálogo contra os três contrastes fixos com valores manuais, além da fixture EXP-001. TIME-05 usa cutoff de 15/12 e distingue devolução posterior ao mês. Os demais cutoffs monetários são 01/12 exclusivo. As janelas de 90 dias são explícitas; habilitação consulta apenas o snapshot.
+Cada ID de interpretação aponta ao arquivo de mesmo nome em `lab_semantica/oracle/`. Esses SQLs são independentes dos templates em `compiler.py`. Os testes verificam todas as referências do catálogo contra os três contrastes fixos com valores manuais, além da fixture EXP-001. TIME-04 usa a data de registro e confirmação até 15/12 inclusive, implementada com cutoff exclusivo de 16/12; TIME-02 usa a data de confirmação dentro de novembro. TIME-05 usa cutoff exclusivo de 15/12 para devoluções da coorte confirmada em novembro. Os demais cutoffs monetários são 01/12 exclusivo. As janelas de 90 dias são explícitas; habilitação consulta apenas o snapshot.
 
 Os contrastes incluem pedido cancelado/pendente/NULL, pagamento em outro período, data no limite superior, múltiplos itens e pagamentos, devoluções no cutoff e fora da coorte, cliente habilitado sem compra e comprador não habilitado. Eles estão nos testes de referência, geração, compilador e catálogo.
 
 ## Contextos e execução
 
-A recebe schema, status, pergunta, parâmetros temporais e contexto comum. B acrescenta definições e eventual regra institucional. C recebe o mesmo conhecimento de B e catálogo estruturado das seis métricas. Rubrica, interpretações esperadas e resultados não são enviados nos contextos. Os testes conferem essa separação. Os contextos ainda não são prompts validados para um modelo real.
+A recebe schema, status, pergunta, parâmetros temporais e contexto comum. B acrescenta definições e eventual regra institucional. C recebe o mesmo conhecimento de B e catálogo estruturado das sete métricas. Rubrica, interpretações esperadas e resultados não são enviados nos contextos. Os testes conferem essa separação. Os contextos ainda não são prompts validados para um modelo real.
 
 `contracts.py` rejeita campos desconhecidos, ações incompatíveis, IDs arbitrários, datas sem timezone e planos inconsistentes. `answer` contém uma interpretação; `alternatives` contém pelo menos duas. Um plano possui somente `metric_id`, `start`, `end`, `cutoff`, sem fragmentos SQL nem dimensões livres. C executa templates próprios com parâmetros vinculados. Isso não é implementação completa de uma plataforma semântica.
 

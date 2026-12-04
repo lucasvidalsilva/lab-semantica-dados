@@ -55,4 +55,12 @@ As respostas do mantenedor confirmam público, orçamento, autoria e licença; n
 | ID | Divergência ou lacuna | Resolução e evidência | Estado / revisão |
 |---|---|---|---|
 | D23 | R01 apontava ao resumo SIGMOD 1979, enquanto a fundamentação usa a exposição extensa do mesmo tema. | Referência corrigida para o artigo completo de Codd em *ACM Transactions on Database Systems*, 4(4), 397–434, DOI 10.1145/320107.320109; o resumo SIGMOD permanece identificado. Metadados conferidos em registros bibliográficos e cópia do artigo. | Corrigida; leitura crítica integral das fontes ainda pendente. |
-| D24 | Revisão independente foi aceita pelo mantenedor, mas o repositório está privado. | Preparado [documento único](REVIEW_PACKET.md), com 18 perguntas, contexto, referências propostas e formulário de parecer. O mantenedor confirmou que pedirá a revisão. Nenhuma aprovação ou alteração de rubrica presumida. | Aguardando parecer humano. |
+| D24 | Revisão independente foi aceita pelo mantenedor, mas o repositório está privado. | Preparado [documento único](REVIEW_PACKET.md), com 18 perguntas, contexto e referências propostas. R1 revisou conceitualmente os itens em conversa; o parecer foi registrado separadamente. | Etapa conceitual concluída; conferência independente de SQL pendente. |
+
+## Revisão conceitual recebida — 03/12/2026
+
+| ID | Decisão | Justificativa e evidência | Estado |
+|---|---|---|---|
+| D25 | Incorporar o parecer de R1 no rascunho v0.3 | R1 declarou não ter participado da autoria. Manteve 15 itens e pediu três reescritas. MET-02 ganhou redação natural e cutoff explícito em contexto. MET-04 deixou de chamar pedidos cancelados/pendentes de “faturamento”. TIME-04 deixou de chamá-los de “vendido” e agora contrasta data de registro com data de confirmação, usando cutoff 15/12 aprovado por R1. Referência e template C foram implementados separadamente e testados. | Revisão conceitual concluída; SQL e protocolo final ainda pendentes. |
+| D26 | Aceitar distribuição 8 determinados, 3 ambíguos, 4 por regra e 3 irrespondíveis | Preservar plausibilidade dos itens teve prioridade sobre simetria da grade 6/3/6/3. Nenhum item foi removido e as três famílias mantêm seis perguntas cada. | Rascunho v0.3; congelamento pendente. |
+| D27 | Interpretar “até 15 de dezembro” de TIME-04 como dia 15 inclusivo | O limite técnico UTC é 16/12/2026 às 00:00 exclusivo. Um teste contrastivo inclui confirmação em 15/12 e exclui a de 16/12. TIME-05 mantém seu cutoff diferente, 15/12 exclusivo. | Implementada no rascunho v0.3; validar na revisão final. |

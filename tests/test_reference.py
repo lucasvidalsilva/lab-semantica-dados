@@ -5,7 +5,16 @@ from pathlib import Path
 
 import pytest
 
-from lab_semantica.data import ANCHOR, Dataset, Item, Order, Payment, Refund, minimal_fixture
+from lab_semantica.data import (
+    ANCHOR,
+    Dataset,
+    Item,
+    Order,
+    Payment,
+    Refund,
+    generate_dataset,
+    minimal_fixture,
+)
 from lab_semantica.database import connect, load_dataset
 from lab_semantica.reference import END, reference_results
 
@@ -32,6 +41,7 @@ def test_exp001_acceptance(connection):
     assert result == {
         "registered_order_value": 260000,
         "completed_sales_value": 180000,
+        "completed_order_value_by_order_date": 180000,
         "net_completed_sales_value": 160000,
         "cash_received": 180000,
         "enabled_customers": 2,
@@ -62,6 +72,31 @@ def test_refund_cutoff_is_exclusive_and_net_cohort_is_stable():
     assert later == expected
 
 
+def test_registered_november_orders_completed_by_december_cutoff():
+    dataset = generate_dataset(extra_orders=0)
+    at_december_start = calculate(dataset)
+    at_december_sixteenth = calculate(dataset, cutoff=END + timedelta(days=15))
+    assert at_december_start["completed_order_value_by_order_date"] == 189000
+    assert at_december_sixteenth["completed_order_value_by_order_date"] == 196000
+    assert at_december_start["completed_sales_value"] == 194000
+
+
+def test_completion_cutoff_includes_december_fifteenth_but_excludes_sixteenth():
+    base = minimal_fixture()
+    orders = base.orders + (
+        Order("DEC15", "C01", ANCHOR, END + timedelta(days=14), "completed"),
+        Order("DEC16", "C01", ANCHOR, END + timedelta(days=15), "completed"),
+    )
+    items = base.order_items + (
+        Item("IDEC15", "DEC15", "P01", 1, 123),
+        Item("IDEC16", "DEC16", "P01", 1, 456),
+    )
+    result = calculate(
+        replace(base, orders=orders, order_items=items), cutoff=END + timedelta(days=15)
+    )
+    assert result["completed_order_value_by_order_date"] == 180123
+
+
 def test_refunds_outside_completed_cohort_do_not_reduce_net():
     base = minimal_fixture()
     # Timestamp válido para o pedido cancelado; não implica status concluído.
@@ -82,6 +117,7 @@ def test_multiple_items_payments_and_refunds_are_not_multiplied():
     assert calculate(updated) == {
         "registered_order_value": 263000,
         "completed_sales_value": 183000,
+        "completed_order_value_by_order_date": 183000,
         "net_completed_sales_value": 162000,
         "cash_received": 183000,
         "enabled_customers": 2,
@@ -119,6 +155,7 @@ def test_period_boundaries(timestamp, included):
         for metric in (
             "registered_order_value",
             "completed_sales_value",
+            "completed_order_value_by_order_date",
             "net_completed_sales_value",
             "cash_received",
         ):
@@ -134,6 +171,7 @@ def test_empty_period_and_empty_dataset():
     assert result == {
         "registered_order_value": 0,
         "completed_sales_value": 0,
+        "completed_order_value_by_order_date": 0,
         "net_completed_sales_value": 0,
         "cash_received": 0,
         "enabled_customers": 2,

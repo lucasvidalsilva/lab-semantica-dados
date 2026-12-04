@@ -21,7 +21,7 @@ Evidência e limites: [validação local](VALIDATION.md). A reprodução limpa d
 ## Fase 2 — Catálogo e motor (fatia offline implementada)
 
 - [x] Construir rascunho de 18 itens principais e seis pilotos; validar IDs e referências.
-- [ ] Revisar com humano independente os itens e as rubricas antes de congelar.
+- [ ] Concluir revisão humana antes de congelar. R1 revisou naturalidade e referências conceituais dos 18 itens e aprovou três reescritas; falta conferir SQL do oráculo e aprovar protocolo v0.3.
 - [x] Implementar contrato estrito, contextos A/B/C, respostas fixas identificadas e runner offline.
 - [x] Implementar compilador controlado e bloqueio de SQL livre por padrão; testar ausência de execução dos payloads negativos no host.
 - [x] Integrar executor isolado de SQL livre ao contrato de A/B/C por opção explícita, com allowlist AST, limites e contrato de saída; validar em Docker local. O ensaio roteirizado padrão mantém SQL livre desativado.
