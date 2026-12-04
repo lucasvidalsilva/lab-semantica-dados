@@ -7,6 +7,7 @@
 A [página interativa](site/index.html) permite explorar **18 perguntas**, alternar o contexto das condições A/B/C, ver as consultas de referência e comparar valores calculados sobre sete pedidos sintéticos fixos. É HTML, CSS e JavaScript puro; não há login, API paga ou backend. O arquivo [data.json](site/data.json) é gerado pelo oráculo Python, não digitado à mão.
 
 Veja também o [carrossel de seis páginas](carousel/carrossel.pdf), com [fonte HTML editável](carousel/index.html), preparado para apresentar o caso sem atribuir resultados a modelos.
+O [texto sugerido para o post](carousel/post.md) explicita o alcance da evidência.
 
 ## Experimente em dois minutos
 
