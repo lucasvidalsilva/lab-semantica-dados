@@ -49,9 +49,12 @@ Para exercitar o percurso sem modelo, rode `uv run --locked python -m lab_semant
 
 ## Verificação desta entrega
 
-Em 04/12/2026, no Windows com Python 3.12.15: `uv sync --locked`, Ruff check e format check passaram. A suíte comum passou com **98 testes e 14 pulados**. Com `LAB_DOCKER_EXE` apontando ao Docker Desktop local, a suíte completa passou com **112 testes**, inclusive os 14 de isolamento. O pytest recebeu `-p no:cacheprovider --basetemp .cache/pytest-final2-20261204` porque o TEMP global não era gravável nesta sessão; isso não alterou as asserções.
+Em 04/12/2026, no Windows com Python 3.12.15, foram executados `uv sync --locked`, `uv run --locked python -m lab_semantica.findings`, a suíte completa com Docker local, `ruff check .`, `ruff format --check .` e `node --check` nos dois JavaScripts da demo. Resultado: **115 testes passaram**, incluindo os 14 de isolamento; lint e formatação passaram. O pytest usou `-p no:cacheprovider --basetemp .cache/pytest-refine-20261204` porque o TEMP global não era gravável nesta sessão.
 
-A demo foi aberta via `file://` em desktop e em largura móvel efetiva de 500 px. Os nove PNGs têm 1080 × 1350 px. O PDF foi renderizado e inspecionado: nove páginas de 810 × 1013 pt (4:5, com arredondamento do navegador), sem cortes ou sobreposição após corrigir o rodapé da página 2. `node --check` passou nos dois JavaScripts da demo.
+A demo foi exercitada no Edge automatizado: troca das três métricas, motivos de inclusão e exclusão, devoluções, SQL exibido, filtros, quatro estados de pergunta e parâmetros de URL. Foram verificados desktop de 1440 px e viewports de 768, 500, 390 e 320 px, sem rolagem horizontal. Os 72 links locais verificados não tiveram falhas; GitHub, Pages, ACL Anthology e README bruto responderam HTTP 200.
+
+Os nove PNGs têm **1080 × 1350 px**. Cada página foi inspecionada individualmente e na [prévia conjunta](../carousel/preview.png). O PDF exportado foi renderizado novamente: nove páginas de 810 × 1013 pt, proporção 4:5 arredondada pelo navegador, sem cortes ou sobreposições visíveis. A página final contém links clicáveis para laboratório e repositório. O [ZIP](../carousel/publication-kit.zip) contém somente PDF, nove PNGs, prévia e legenda.
+
 
 ## Alcance da evidência
 

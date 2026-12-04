@@ -4,7 +4,7 @@
 
 ## A pergunta do gestor
 
-“Quanto vendemos em novembro?” não determina qual data, estado e tratamento de devoluções usar. O cálculo independente por linhas Python foi comparado a cada SQL do oráculo DuckDB; o gerador interrompe se houver divergência.
+“Quanto vendemos em novembro?” não determina qual data, estado e tratamento de devoluções usar. O cálculo por registros em Python foi comparado a cada SQL de referência DuckDB; o gerador interrompe se houver divergência. Essa segunda implementação confere a consistência computacional, mas não substitui a validação independente da definição de negócio.
 
 | Leitura | Pedidos que entram | Cálculo | Resultado |
 |---|---|---:|---:|

@@ -1,13 +1,19 @@
-# Carrossel editorial
+# Materiais de publicação
 
-Nove páginas verticais 4:5 sobre ambiguidade semântica. [PDF final](carrossel.pdf) · [PNGs 1080 × 1350](png/) · [legenda do LinkedIn](post.md).
+- [PDF final, nove páginas 4:5](carrossel.pdf)
+- [PNGs individuais, 1080 × 1350](png/)
+- [Prévia conjunta](preview.png)
+- [Texto final do LinkedIn](post.md)
+- [ZIP para revisão e publicação](publication-kit.zip)
 
-## Fonte e sistema visual
+O ZIP contém somente PDF, nove PNGs, prévia e texto. Os arquivos-fonte editáveis são [index.html](index.html) e [slides.css](slides.css).
 
-Edite [index.html](index.html) e [slides.css](slides.css). Cada `section.slide` é uma página. O CSS usa página de 1080 × 1350 px, margens internas de 78 px, fundo azul quase preto (`#0a1719`), papel (`#f2eee3`), verde de interpretação (`#b4e88c`), coral para exceções e tipografia de leitura em Arial com anotações monoespaçadas. A numeração, a linha de rodapé e as referências bibliográficas permanecem discretas. A ilustração original do terminal está em [site/terminal-pixel.png](../site/terminal-pixel.png).
+## Sistema visual
 
-Os números do texto foram conferidos contra [resultados](../docs/08-resultados.md) e [dados gerados](../site/data.json). Ao mudar o dataset, atualize o texto editorial e regenere todos os formatos. A página 8 deixa explícito que não há resultado de LLM.
+Grid de 1080 × 1350 px, margens internas de 76 px, páginas escuras e claras alternadas. A paleta usa azul quase preto (`#0a1719`), papel (`#f2eee3`), verde para definição (`#b8e986`), coral para exceção e verde azulado para confirmação. Arial sustenta leitura; Consolas identifica dados, datas e referências. A [ilustração original do terminal](../site/terminal-pixel.png) aparece na capa; diagramas e barras foram desenhados em HTML, CSS e SVG.
 
-## Exportação
+As barras da página 2 são proporcionais aos valores de [site/data.json](../site/data.json). A [verificação editorial](../tests/test_publication.py) compara os números principais entre artefato, README, fonte do carrossel e legenda. Os resultados são determinísticos; a comparação A/B/C com LLM não foi realizada.
 
-Abra `index.html` no Edge ou Chromium e imprima em PDF com fundos gráficos, margens zero e cabeçalhos desativados. Para PNG individual, use `?slide=1` até `?slide=9` e capture a janela em 1080 × 1350 px, escala 1. O PDF e os PNGs versionados foram renderizados e inspecionados em 04/12/2026; [registro de validação](../docs/06-reproducao.md).
+## Exportação e revisão
+
+Cada `section.slide` é uma página. `?slide=1` a `?slide=9` isolam as páginas para exportação em 1080 × 1350 px. O CSS define a página 4:5 para impressão com fundos. Os PNGs, a prévia e o PDF foram renderizados e inspecionados individualmente; o [registro de validação](../docs/06-reproducao.md) guarda comandos e resultados.

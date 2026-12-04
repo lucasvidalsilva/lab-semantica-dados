@@ -1,17 +1,27 @@
-Uma consulta SQL pode executar perfeitamente e, ainda assim, responder a uma pergunta diferente daquela que fizemos.
+O SQL está correto. A resposta também?
 
-Pense em “quanto vendemos em novembro?”. Num conjunto de sete pedidos fictícios, encontrei três respostas possíveis: R$ 2.760 em pedidos registrados, R$ 1.940 em vendas concluídas e R$ 1.740 depois das devoluções consideradas até 30/11.
+Imagine que um gestor faça uma pergunta aparentemente simples: quanto vendemos em novembro?
 
-Os números não competem entre si. Cada um segue uma regra de data, estado e corte. O problema aparece quando apresentamos um deles sem dizer qual regra escolhemos.
+Utilizando a mesma base de sete pedidos fictícios, cheguei a três resultados:
 
-Construí um laboratório para abrir essa caixa: dá para alternar as definições, ver os pedidos que entraram ou saíram, acompanhar o cálculo e ler o SQL de referência. Também usei o mesmo dataset para contrastar pagamentos, prazos e a definição de “cliente ativo”.
+R$ 2.760 em pedidos registrados.
+R$ 1.940 em vendas concluídas.
+R$ 1.740 em vendas líquidas de devoluções.
 
-O carrossel conta o caso e conecta a discussão à modelagem de dados e à pesquisa sobre perguntas ambíguas traduzidas em SQL. A investigação publicada é determinística e reproduzível. A comparação proposta com modelos de linguagem continua como extensão, sem resultados inventados.
+As três consultas executam corretamente. Cada uma representa uma definição diferente.
+
+Esse problema tem relação com algo que antecede a inteligência artificial: a representação do significado nos modelos de dados.
+
+Em 1979, Edgar F. Codd investigava formas de representar mais significado no modelo relacional. Décadas depois, com modelos de linguagem gerando SQL, passamos a delegar também parte da interpretação das perguntas.
+
+Para explorar esse problema, construí um laboratório interativo sobre ambiguidade semântica na interpretação de dados.
+
+Você pode alterar as definições, visualizar os registros considerados, inspecionar as consultas e reproduzir os resultados.
 
 Antes de calcular uma métrica, precisamos saber o que ela significa.
 
-Explore os pedidos na demonstração: https://lucasvidalsilva.github.io/lab-semantica-dados/
+Laboratório: https://lucasvidalsilva.github.io/lab-semantica-dados/
 
-Código, consultas e metodologia: https://github.com/lucasvidalsilva/lab-semantica-dados
+Código e referências: https://github.com/lucasvidalsilva/lab-semantica-dados
 
-#EngenhariaDeDados #SQL #AnalyticsEngineering
+#EngenhariaDeDados #SQL #DataEngineering

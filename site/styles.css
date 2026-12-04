@@ -132,3 +132,26 @@ footer { background:#070e0a; border-top:1px solid #5b765c; padding:28px 0; }
   .hero-copy { padding-bottom: 150px; }
   .hero-art { width: 400px; right: -90px; bottom: -70px; opacity: .33; }
 }
+/* Refinements for readable decisions and keyboard navigation. */
+:focus-visible { outline: 3px solid #a5d95f; outline-offset: 4px; }
+.paper :focus-visible { outline-color: #315e40; }
+.order-card { min-height: 238px; }
+.order-card.excluded { opacity: 1; background: #e7e4d9; border-style: dashed; color: #334239; }
+.order-card.included { box-shadow: 0 5px 0 #60883f; }
+.order-card .date, .order-card .status, .order-card .refund { font-size: 13px; }
+.order-card .decision { font-size: 12px; font-weight: 800; }
+.order-card .reason { font-size: 12px; line-height: 1.25; }
+.order-card.excluded .decision { color: #80502f; }
+.case-guide { background: #e2ead9; border-left: 4px solid #5d8b55; padding: 13px 16px; font-size: 16px; line-height: 1.4; }
+.case-detail .interpretation .ids { color: #274e35; font-weight: 700; }
+.date-guide { margin-top: 18px; border-top: 1px solid #aab9a6; padding-top: 13px; }
+.date-guide summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+.date-guide p { color: #4f6154; line-height: 1.45; }
+@media (max-width: 720px) {
+  .metric-result strong { font-size: clamp(42px, 9vw, 65px); }
+  .equation-values { font-size: clamp(18px, 4.6vw, 27px); }
+  .order-card { min-height: 238px; }
+  .order-card .amount { font-size: 22px; }
+  .section-heading h2 { font-size: clamp(42px, 8.5vw, 61px); }
+}
+.case-detail .small-label { color: #2e6d61; }
